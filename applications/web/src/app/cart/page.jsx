@@ -14,12 +14,11 @@ export default function CartPage() {
     updateQuantity,
     removeItem,
     clearCart,
-    getSubtotal,
     getTotalProtein,
     getTotalItemCount,
-    getDiscountAmount,
-    getTotalAmount,
+    getPricingSummary,
     voucher,
+    rules,
     applyVoucher,
     removeVoucher,
   } = useCartStore();
@@ -28,12 +27,12 @@ export default function CartPage() {
   const [promoLoading, setPromoLoading] = useState(false);
   const [promoError, setPromoError] = useState('');
 
-  const subtotal = useMemo(() => getSubtotal(), [items]);
-  const discount = useMemo(() => getDiscountAmount(), [items, voucher]);
-  const totalProtein = useMemo(() => getTotalProtein(), [items]);
-  const totalItemCount = useMemo(() => getTotalItemCount(), [items]);
-  const finalTotal = useMemo(() => getTotalAmount(), [items, voucher]);
-  const freeShippingThreshold = 150000;
+  const pricing = useMemo(() => getPricingSummary(), [items, voucher, rules, getPricingSummary]);
+  const subtotal = pricing.rawSubtotal;
+  const discount = pricing.activeDiscount.amount;
+  const totalProtein = useMemo(() => getTotalProtein(), [items, getTotalProtein]);
+  const totalItemCount = useMemo(() => getTotalItemCount(), [items, getTotalItemCount]);
+  const finalTotal = pricing.total;
 
   const handleApplyPromo = useCallback(async (e) => {
     e.preventDefault();
@@ -79,10 +78,10 @@ export default function CartPage() {
         </div>
         <h1 className="font-headline font-bold text-2xl text-on-surface">Keranjang Belanja Kosong</h1>
         <p className="text-xs text-on-surface-variant">
-          Belum ada produk nutrisi atau biskuit di keranjang Anda. Jelajahi katalog kami dan pilih suplemen favoritmu!
+          Belum ada produk nutrisi atau gear latihan di keranjang Anda. Jelajahi katalog kami dan pilih produk favoritmu!
         </p>
         <Link
-          href="/cookies"
+          href="/products"
           className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary font-bold text-xs shadow-md"
         >
           <ArrowLeft className="w-4 h-4" /> Eksplor Katalog
@@ -114,14 +113,14 @@ export default function CartPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         {/* Items List */}
         <div className="lg:col-span-8 space-y-4 divide-y divide-surface-container bg-surface-container-low p-6 rounded-md border border-surface-container">
-          {items.map((item) => (
+          {pricing.evaluatedItems.map((item) => (
             <div key={`${item.productId}-${item.packType}`} className="pt-4 first:pt-0 flex gap-4 sm:gap-6 items-center">
               <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-md overflow-hidden bg-surface-container-lowest shrink-0 border border-surface-container">
                 <Image src={item.image} alt={item.name} fill className="object-cover" />
               </div>
 
               <div className="flex-1 min-w-0">
-                <Link href={`/cookies/${item.slug}`}>
+                <Link href={`/products/${item.slug}`}>
                   <h3 className="font-headline font-bold text-base text-on-surface hover:text-primary transition-colors truncate">
                     {item.name}
                   </h3>
@@ -129,11 +128,16 @@ export default function CartPage() {
 
                 <div className="flex flex-wrap items-center gap-2 mt-1">
                   <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-secondary-container text-on-secondary-container">
-                    {item.packType}
+                    {item.effectivePackType}
                   </span>
                   <span className="text-xs font-bold text-primary">
-                    {formatIDR(item.finalPrice)}
+                    {formatIDR(item.finalUnitPrice)}
                   </span>
+                  {item.discountRate > 0 && (
+                    <span className="text-[11px] text-outline line-through">
+                      {formatIDR(item.unitPrice)}
+                    </span>
+                  )}
                   {item.proteinPerUnit > 0 && (
                     <span className="text-xs text-on-surface-variant">
                       ({item.proteinPerUnit * item.quantity}g Protein)
@@ -173,7 +177,7 @@ export default function CartPage() {
 
               <div className="text-right shrink-0">
                 <span className="font-headline font-black text-base text-on-surface">
-                  {formatIDR(item.finalPrice * item.quantity)}
+                  {formatIDR(item.lineSubtotal)}
                 </span>
               </div>
             </div>
@@ -220,6 +224,27 @@ export default function CartPage() {
             </form>
           )}
 
+          {/* Stack Threshold / Non-Stacking / Min Order Notices */}
+          {((pricing.qty3 > 0 && pricing.qty3 < 3) || (pricing.qty5 > 0 && pricing.qty5 < 5)) && (
+            <p className="text-[11px] text-on-surface-variant bg-surface-container p-3 rounded-md">
+              {pricing.qty3 > 0 && pricing.qty3 < 3
+                ? `Tambah ${3 - pricing.qty3} item Starter Stack lagi untuk mengaktifkan diskon 8% (saat ini dihitung harga normal).`
+                : `Tambah ${5 - pricing.qty5} item Pro Stack lagi untuk mengaktifkan diskon 15% (saat ini dihitung harga normal).`}
+            </p>
+          )}
+
+          {pricing.bundleDiscount > 0 && pricing.voucherDiscount > 0 && (
+            <p className="text-[11px] text-primary bg-secondary-container/60 p-3 rounded-md font-medium">
+              Diskon Fitness Stack dan voucher tidak dapat digabung — sistem otomatis memilih diskon terbesar ({pricing.activeDiscount.label}).
+            </p>
+          )}
+
+          {!pricing.meetsMinOrder && (
+            <p className="text-[11px] text-error bg-error-container/40 p-3 rounded-md font-semibold">
+              Minimal belanja adalah {formatIDR(pricing.minOrderAmount)}. Tambah {formatIDR(pricing.minOrderAmount - subtotal)} lagi untuk melanjutkan checkout.
+            </p>
+          )}
+
           {/* Breakdown */}
           <div className="space-y-2.5 text-xs">
             <div className="flex justify-between text-on-surface-variant">
@@ -228,13 +253,13 @@ export default function CartPage() {
             </div>
             {discount > 0 && (
               <div className="flex justify-between text-primary font-semibold">
-                <span>Diskon Kupon</span>
+                <span>{pricing.activeDiscount.label || 'Diskon'}</span>
                 <span>-{formatIDR(discount)}</span>
               </div>
             )}
             <div className="flex justify-between text-on-surface-variant">
-              <span>Estimasi Ongkir</span>
-              <span>{subtotal >= freeShippingThreshold ? 'GRATIS' : formatIDR(15000)}</span>
+              <span>Estimasi Ongkir (Min. Gratis {formatIDR(pricing.freeShippingThreshold)})</span>
+              <span>{pricing.isFreeShipping ? 'GRATIS' : formatIDR(pricing.shippingCost)}</span>
             </div>
             <div className="flex justify-between text-base font-headline font-black text-on-surface pt-3 border-t border-surface-container">
               <span>Total Pembayaran</span>
@@ -242,13 +267,23 @@ export default function CartPage() {
             </div>
           </div>
 
-          <Link
-            href="/checkout"
-            className="w-full py-4 rounded-md bg-gradient-to-r from-primary to-primary-container text-on-primary font-headline font-bold text-sm flex items-center justify-center gap-2 shadow-xl shadow-primary/25 hover:scale-[1.01] transition-all"
-          >
-            <span>Lanjut ke Checkout</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          {pricing.meetsMinOrder ? (
+            <Link
+              href="/checkout"
+              className="w-full py-4 rounded-md bg-gradient-to-r from-primary to-primary-container text-on-primary font-headline font-bold text-sm flex items-center justify-center gap-2 shadow-xl shadow-primary/25 hover:scale-[1.01] transition-all"
+            >
+              <span>Lanjut ke Checkout</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          ) : (
+            <button
+              type="button"
+              disabled
+              className="w-full py-4 rounded-md bg-surface-container-highest text-on-surface-variant font-headline font-bold text-sm flex items-center justify-center gap-2 opacity-60 cursor-not-allowed"
+            >
+              <span>Belum Memenuhi Min. Belanja</span>
+            </button>
+          )}
         </div>
       </div>
     </div>
