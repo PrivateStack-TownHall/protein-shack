@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Nutrition Journal &amp; Baking Stories | Protein Shack</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="./tailwind-config.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="bg-background text-on-background min-h-screen">
+  <!-- TopNavBar -->
+  <nav class="sticky top-0 w-full z-50 bg-stone-50/85 backdrop-blur-xl shadow-sm transition-colors duration-300">
+    <div class="flex justify-between items-center px-6 md:px-8 py-4 max-w-7xl mx-auto font-['Plus_Jakarta_Sans'] tracking-tight">
+      <a href="./index.html" class="flex items-center gap-3">
+        <img src="./assets/logo.png" alt="Protein Shack" class="h-9 w-9 rounded-full object-cover" />
+        <span class="text-2xl font-extrabold text-[#4A2C1A]">Protein Shack</span>
+      </a>
+      <div class="hidden md:flex gap-8 items-center text-sm font-medium">
+        <a data-nav="index.html" class="text-[#4A2C1A] hover:text-[#8B5E3C] transition-colors" href="./index.html">Home</a>
+        <a data-nav="cookies.html" class="text-[#4A2C1A] hover:text-[#8B5E3C] transition-colors" href="./cookies.html">Cookies</a>
+        <a data-nav="freshly-baked.html" class="text-[#4A2C1A] hover:text-[#8B5E3C] transition-colors" href="./freshly-baked.html">Freshly Baked</a>
+        <a data-nav="blog.html" class="text-[#4A2C1A] hover:text-[#8B5E3C] transition-colors" href="./blog.html">Blog</a>
+        <a data-nav="about.html" class="text-[#4A2C1A] hover:text-[#8B5E3C] transition-colors" href="./about.html">About Us</a>
+        <a data-nav="contact.html" class="text-[#4A2C1A] hover:text-[#8B5E3C] transition-colors" href="./contact.html">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="./cart.html" aria-label="Shopping Cart" class="relative p-2 text-[#8B5E3C] hover:scale-105 transition-transform duration-200">
+          <span class="material-symbols-outlined">shopping_cart</span>
+          <span data-cart-badge class="absolute -top-0.5 -right-0.5 bg-primary text-on-primary text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2 text-[#4A2C1A] rounded-full hover:bg-surface-container">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-outline-variant/20 bg-surface px-6 py-4 space-y-3 font-['Plus_Jakarta_Sans'] text-sm font-semibold">
+      <a data-nav="index.html" class="block py-1.5 text-[#4A2C1A]" href="./index.html">Home</a>
+      <a data-nav="cookies.html" class="block py-1.5 text-[#4A2C1A]" href="./cookies.html">Cookies</a>
+      <a data-nav="freshly-baked.html" class="block py-1.5 text-[#4A2C1A]" href="./freshly-baked.html">Freshly Baked</a>
+      <a data-nav="blog.html" class="block py-1.5 text-[#4A2C1A]" href="./blog.html">Blog</a>
+      <a data-nav="about.html" class="block py-1.5 text-[#4A2C1A]" href="./about.html">About Us</a>
+      <a data-nav="contact.html" class="block py-1.5 text-[#4A2C1A]" href="./contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-6 py-12">
+    <!-- Hero Section -->
+    <section class="mb-20">
+      <div class="flex flex-col gap-4 text-center md:text-left mb-12">
+        <span class="uppercase tracking-[0.2em] text-xs font-bold text-primary opacity-60">The Performance Journal</span>
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter text-primary">Nutrition &amp; Protein Baking</h1>
+        <p class="text-on-surface-variant max-w-2xl text-lg font-light leading-relaxed">
+          Science-backed sports nutrition guides, macro-friendly baking techniques, and stories from our Jakarta kitchen.
+        </p>
+      </div>
+
+      <!-- Featured Post -->
+      <div class="relative group overflow-hidden rounded-xl bg-surface-container editorial-shadow h-[500px] md:h-[600px] flex items-end">
+        <img alt="Featured Article Background" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="./assets/images/img-04.png" />
+        <div class="absolute inset-0 bg-gradient-to-t from-on-background/80 via-on-background/20 to-transparent"></div>
+        <div class="relative z-10 p-8 md:p-16 max-w-3xl">
+          <span class="inline-block px-4 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-xs font-bold mb-6">Protein Baking</span>
+          <h2 class="text-3xl md:text-5xl font-bold text-surface-container-lowest leading-tight mb-6">Mastering High-Protein Dough Without the Chalky Texture</h2>
+          <p class="text-surface-variant/90 text-lg mb-8 line-clamp-2">Why pairing hydrolyzed whey isolate with rested oat flour creates a rich, bakery-grade chew at 30g protein per serving.</p>
+          <a class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-on-primary font-semibold hover:scale-105 transition-transform duration-300" href="./blog-detail.html">
+            Read Featured Story
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filters -->
+    <section class="mb-16">
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button type="button" data-filter="all" class="px-8 py-3 rounded-full bg-primary text-on-primary font-bold transition-all shadow-sm">All</button>
+        <button type="button" data-filter="protein-baking" class="px-8 py-3 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-primary hover:text-on-primary transition-all font-medium">Protein Baking</button>
+        <button type="button" data-filter="nutrition" class="px-8 py-3 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-primary hover:text-on-primary transition-all font-medium">Sports Nutrition</button>
+        <button type="button" data-filter="lifestyle" class="px-8 py-3 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-primary hover:text-on-primary transition-all font-medium">Lifestyle</button>
+      </div>
+    </section>
+
+    <!-- Article Grid -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+      <!-- Card 1 -->
+      <article data-category="protein-baking" class="flex flex-col group">
+        <a href="./blog-detail.html" class="aspect-[4/5] overflow-hidden rounded-xl bg-surface-container-low mb-6 relative block">
+          <img alt="24-Hour Protein Dough Aging" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="./assets/images/img-12.png" />
+          <div class="absolute top-4 left-4">
+            <span class="px-3 py-1 rounded-full glass-card text-primary text-[10px] uppercase font-extrabold tracking-widest border border-outline-variant/30">Protein Baking</span>
+          </div>
+        </a>
+        <h3 class="text-2xl font-bold text-on-surface mb-3 group-hover:text-primary transition-colors leading-snug"><a href="./blog-detail.html">The Science of Chill: Why Whey Dough Needs Rest</a></h3>
+        <p class="text-on-surface-variant font-light mb-6 line-clamp-3">Patience unlocks tenderness. Discover what happens when hydrolyzed whey, oat flour, and cacao butter hydrate for 24 hours.</p>
+        <a class="mt-auto flex items-center gap-2 text-primary font-bold text-sm group/link" href="./blog-detail.html">
+          Read More
+          <span class="material-symbols-outlined text-sm transition-transform group-hover/link:translate-x-1">east</span>
+        </a>
+      </article>
+
+      <!-- Card 2 -->
+      <article data-category="nutrition" class="flex flex-col group">
+        <a href="./blog-detail.html" class="aspect-[4/5] overflow-hidden rounded-xl bg-surface-container-low mb-6 relative block">
+          <img alt="Post-workout recovery nutrition" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="./assets/images/img-17.png" />
+          <div class="absolute top-4 left-4">
+            <span class="px-3 py-1 rounded-full glass-card text-primary text-[10px] uppercase font-extrabold tracking-widest border border-outline-variant/30">Sports Nutrition</span>
+          </div>
+        </a>
+        <h3 class="text-2xl font-bold text-on-surface mb-3 group-hover:text-primary transition-colors leading-snug"><a href="./blog-detail.html">Pre- vs. Post-Workout: Timing Your 30g Protein</a></h3>
+        <p class="text-on-surface-variant font-light mb-6 line-clamp-3">How slow-digesting oats and fast-absorbing whey isolate work together around heavy compound training sessions.</p>
+        <a class="mt-auto flex items-center gap-2 text-primary font-bold text-sm group/link" href="./blog-detail.html">
+          Read More
+          <span class="material-symbols-outlined text-sm transition-transform group-hover/link:translate-x-1">east</span>
+        </a>
+      </article>
+
+      <!-- Card 3 -->
+      <article data-category="protein-baking" class="flex flex-col group">
+        <a href="./blog-detail.html" class="aspect-[4/5] overflow-hidden rounded-xl bg-surface-container-low mb-6 relative block">
+          <img alt="Dark cocoa and sea salt" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="./assets/images/img-26.png" />
+          <div class="absolute top-4 left-4">
+            <span class="px-3 py-1 rounded-full glass-card text-primary text-[10px] uppercase font-extrabold tracking-widest border border-outline-variant/30">Protein Baking</span>
+          </div>
+        </a>
+        <h3 class="text-2xl font-bold text-on-surface mb-3 group-hover:text-primary transition-colors leading-snug"><a href="./blog-detail.html">Electrolytes Meet Cacao: The Sea Salt Balance</a></h3>
+        <p class="text-on-surface-variant font-light mb-6 line-clamp-3">Why Maldon sea salt sharpens 70% dark chocolate flavor while helping replenish sodium lost during sweat sessions.</p>
+        <a class="mt-auto flex items-center gap-2 text-primary font-bold text-sm group/link" href="./blog-detail.html">
+          Read More
+          <span class="material-symbols-outlined text-sm transition-transform group-hover/link:translate-x-1">east</span>
+        </a>
+      </article>
+
+      <!-- Card 4 -->
+      <article data-category="lifestyle" class="flex flex-col group md:mt-12">
+        <a href="./blog-detail.html" class="aspect-[4/5] overflow-hidden rounded-xl bg-surface-container-low mb-6 relative block">
+          <img alt="Protein Shack Jakarta kitchen" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="./assets/images/img-32.png" />
+          <div class="absolute top-4 left-4">
+            <span class="px-3 py-1 rounded-full glass-card text-primary text-[10px] uppercase font-extrabold tracking-widest border border-outline-variant/30">Lifestyle</span>
+          </div>
+        </a>
+        <h3 class="text-2xl font-bold text-on-surface mb-3 group-hover:text-primary transition-colors leading-snug"><a href="./blog-detail.html">Inside the Senopati Kitchen: How Protein Shack Started</a></h3>
+        <p class="text-on-surface-variant font-light mb-6 line-clamp-3">Tracing back to the small test oven where Protein Shack crafted Jakarta's first fresh-baked 30g protein cookie.</p>
+        <a class="mt-auto flex items-center gap-2 text-primary font-bold text-sm group/link" href="./blog-detail.html">
+          Read More
+          <span class="material-symbols-outlined text-sm transition-transform group-hover/link:translate-x-1">east</span>
+        </a>
+      </article>
+
+      <!-- Card 5 -->
+      <article data-category="nutrition" class="flex flex-col group md:mt-12">
+        <a href="./blog-detail.html" class="aspect-[4/5] overflow-hidden rounded-xl bg-surface-container-low mb-6 relative block">
+          <img alt="Clean macro snacks" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="./assets/images/img-44.png" />
+          <div class="absolute top-4 left-4">
+            <span class="px-3 py-1 rounded-full glass-card text-primary text-[10px] uppercase font-extrabold tracking-widest border border-outline-variant/30">Sports Nutrition</span>
+          </div>
+        </a>
+        <h3 class="text-2xl font-bold text-on-surface mb-3 group-hover:text-primary transition-colors leading-snug"><a href="./blog-detail.html">Whey vs. Casein: Why We Blend Both in Every Cookie</a></h3>
+        <p class="text-on-surface-variant font-light mb-6 line-clamp-3">Understanding amino acid release rates and how protein blends keep muscle protein synthesis elevated for hours.</p>
+        <a class="mt-auto flex items-center gap-2 text-primary font-bold text-sm group/link" href="./blog-detail.html">
+          Read More
+          <span class="material-symbols-outlined text-sm transition-transform group-hover/link:translate-x-1">east</span>
+        </a>
+      </article>
+
+      <!-- Card 6 -->
+      <article data-category="lifestyle" class="flex flex-col group md:mt-12">
+        <a href="./blog-detail.html" class="aspect-[4/5] overflow-hidden rounded-xl bg-surface-container-low mb-6 relative block">
+          <img alt="Gym bag meal prep" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="./assets/images/img-21.png" />
+          <div class="absolute top-4 left-4">
+            <span class="px-3 py-1 rounded-full glass-card text-primary text-[10px] uppercase font-extrabold tracking-widest border border-outline-variant/30">Lifestyle</span>
+          </div>
+        </a>
+        <h3 class="text-2xl font-bold text-on-surface mb-3 group-hover:text-primary transition-colors leading-snug"><a href="./blog-detail.html">Smart Snacking for Busy Cutting &amp; Bulking Cycles</a></h3>
+        <p class="text-on-surface-variant font-light mb-6 line-clamp-3">How to hit 150g+ daily protein on tight schedules without carrying three shaker bottles everywhere.</p>
+        <a class="mt-auto flex items-center gap-2 text-primary font-bold text-sm group/link" href="./blog-detail.html">
+          Read More
+          <span class="material-symbols-outlined text-sm transition-transform group-hover/link:translate-x-1">east</span>
+        </a>
+      </article>
+    </section>
+
+    <!-- Newsletter Subscription -->
+    <section class="mt-32 rounded-xl bg-surface-container-low p-12 md:p-20 relative overflow-hidden flex flex-col md:flex-row items-center gap-12">
+      <div class="absolute -right-20 -top-20 w-64 h-64 bg-surface-container-highest rounded-full blur-3xl opacity-50"></div>
+      <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-surface-container-highest rounded-full blur-3xl opacity-50"></div>
+      <div class="relative z-10 flex-1 text-center md:text-left">
+        <h2 class="text-3xl md:text-5xl font-extrabold text-primary mb-6 leading-tight">Fresh guides delivered to your inbox.</h2>
+        <p class="text-on-secondary-fixed-variant text-lg">Join 15,000+ athletes receiving macro tips, recovery recipes, and early batch drops.</p>
+      </div>
+      <div class="relative z-10 flex-1 w-full">
+        <form data-prototype-form data-success-msg="Subscribed to the Protein Shack Journal!" class="flex flex-col sm:flex-row gap-4">
+          <input required class="flex-1 px-8 py-5 rounded-full border-none bg-surface-container-lowest text-on-surface focus:ring-2 focus:ring-primary placeholder:opacity-50 editorial-shadow" placeholder="your@email.com" type="email" />
+          <button class="px-10 py-5 rounded-full bg-primary text-on-primary font-bold editorial-shadow hover:scale-105 transition-transform active:scale-95" type="submit">Subscribe</button>
+        </form>
+        <p class="text-xs text-on-surface-variant mt-4 text-center md:text-left opacity-60">Zero spam. Pure performance fuel.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#fff1eb] rounded-t-[3rem] w-full mt-20">
+    <div class="max-w-7xl mx-auto px-8 md:px-12 py-16 grid grid-cols-1 md:grid-cols-4 gap-10 font-['Plus_Jakarta_Sans'] text-sm">
+      <div class="space-y-4">
+        <a href="./index.html" class="flex items-center gap-3">
+          <img src="./assets/logo.png" alt="Protein Shack" class="h-9 w-9 rounded-full object-cover" />
+          <span class="text-xl font-black text-[#4A2C1A]">Protein Shack</span>
+        </a>
+        <p class="text-on-surface-variant leading-relaxed">Fuel Your Gains — High-protein artisanal cookies baked fresh in Jakarta.</p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <h4 class="font-bold text-[#8B5E3C] uppercase tracking-wider text-xs">Shop</h4>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./cookies.html">All Protein Cookies</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./freshly-baked.html">Freshly Baked</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./product.html">Triple Chocolate Chunk</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./cart.html">Your Protein Box</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <h4 class="font-bold text-[#8B5E3C] uppercase tracking-wider text-xs">Company</h4>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./about.html">About Us</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./blog.html">Nutrition Journal</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./contact.html">Contact Us</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <h4 class="font-bold text-[#8B5E3C] uppercase tracking-wider text-xs">Contact</h4>
+        <span class="text-on-surface-variant">hello@proteinshack.com</span>
+        <span class="text-on-surface-variant">@proteinshack.id</span>
+        <span class="text-on-surface-variant">Jl. Senopati No. 12B, Jakarta Selatan</span>
+      </div>
+    </div>
+    <div class="px-8 pb-10 max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center border-t border-outline-variant/30 pt-8 text-xs text-on-surface-variant">
+      <p>© 2026 Protein Shack. All rights reserved.</p>
+      <p class="mt-2 sm:mt-0">Static UI Prototype • Fuel Your Gains</p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
