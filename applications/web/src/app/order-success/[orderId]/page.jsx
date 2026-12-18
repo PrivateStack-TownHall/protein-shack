@@ -170,7 +170,7 @@ export default function OrderSuccessPage() {
         )}
 
         <Link
-          href="/cookies"
+          href="/products"
           className="px-8 py-3.5 rounded-md bg-primary hover:bg-primary-container text-on-primary font-headline font-bold text-xs text-center shadow-md transition-all flex items-center justify-center gap-2"
         >
           <span>Lanjut Belanja</span>

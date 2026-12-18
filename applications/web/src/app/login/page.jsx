@@ -130,24 +130,24 @@ function LoginForm() {
         <div className="grid grid-cols-2 gap-2 text-xs">
           <button
             type="button"
-            onClick={() => handleQuickFill('admin@prosha.com', 'admin123')}
+            onClick={() => handleQuickFill('admin@mail.com', '123')}
             className="p-2 rounded bg-surface-container border border-surface-container-high hover:border-primary text-left transition-colors"
           >
             <div className="flex items-center gap-1 font-bold text-on-surface text-[11px]">
               <ShieldCheck className="w-3.5 h-3.5 text-primary" /> Admin Portal
             </div>
-            <span className="text-[10px] text-on-surface-variant block truncate">admin@prosha.com</span>
+            <span className="text-[10px] text-on-surface-variant block truncate">admin@mail.com</span>
           </button>
 
           <button
             type="button"
-            onClick={() => handleQuickFill('alan.chan@prosha.com', 'alan123')}
+            onClick={() => handleQuickFill('dino@mail.com', '123')}
             className="p-2 rounded bg-surface-container border border-surface-container-high hover:border-primary text-left transition-colors"
           >
             <div className="flex items-center gap-1 font-bold text-on-surface text-[11px]">
-              <UserCheck className="w-3.5 h-3.5 text-primary" /> Member (Alan Chan)
+              <UserCheck className="w-3.5 h-3.5 text-primary" /> Member (Dino)
             </div>
-            <span className="text-[10px] text-on-surface-variant block truncate">alan.chan@prosha.com</span>
+            <span className="text-[10px] text-on-surface-variant block truncate">dino@mail.com</span>
           </button>
         </div>
       </div>

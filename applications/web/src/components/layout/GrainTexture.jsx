@@ -1,4 +1,4 @@
-export default function CrumbTexture() {
+export default function GrainTexture() {
   return (
     <div
       className="absolute inset-0 pointer-events-none opacity-[0.03] z-0"

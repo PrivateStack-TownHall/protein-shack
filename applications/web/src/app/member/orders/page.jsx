@@ -29,7 +29,7 @@ export default function MemberOrdersPage() {
       <div>
         <h1 className="font-headline font-black text-2xl text-on-surface">Riwayat Pesanan</h1>
         <p className="text-xs text-on-surface-variant">
-          Daftar seluruh pesanan suplemen dan biskuit yang pernah Anda buat di Protein Shack.
+          Daftar seluruh pesanan suplemen, camilan protein, dan perlengkapan gym yang pernah Anda buat di Protein Shack.
         </p>
       </div>
 
@@ -38,7 +38,7 @@ export default function MemberOrdersPage() {
           <Package className="w-12 h-12 text-on-surface-variant mx-auto" />
           <p className="font-headline font-bold text-base text-on-surface">Belum Ada Pesanan</p>
           <Link
-            href="/cookies"
+            href="/products"
             className="inline-flex items-center gap-2 px-6 py-2.5 rounded-md bg-primary text-on-primary font-bold text-xs"
           >
             Mulai Belanja Sekarang

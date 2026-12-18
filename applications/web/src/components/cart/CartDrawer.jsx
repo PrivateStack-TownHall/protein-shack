@@ -16,12 +16,11 @@ export default function CartDrawer() {
     closeDrawer,
     updateQuantity,
     removeItem,
-    getSubtotal,
     getTotalProtein,
     getTotalItemCount,
-    getDiscountAmount,
-    getTotalAmount,
+    getPricingSummary,
     voucher,
+    rules,
     applyVoucher,
     removeVoucher,
   } = useCartStore();
@@ -30,15 +29,17 @@ export default function CartDrawer() {
   const [promoLoading, setPromoLoading] = useState(false);
   const [promoError, setPromoError] = useState('');
 
-  const subtotal = useMemo(() => getSubtotal(), [items]);
-  const totalProtein = useMemo(() => getTotalProtein(), [items]);
-  const totalItemCount = useMemo(() => getTotalItemCount(), [items]);
-  const discount = useMemo(() => getDiscountAmount(), [items, voucher]);
-  const finalTotal = useMemo(() => getTotalAmount(), [items, voucher]);
-  const freeShippingThreshold = 150000;
+  const pricing = useMemo(() => getPricingSummary(), [items, voucher, rules, getPricingSummary]);
+  const subtotal = pricing.rawSubtotal;
+  const totalProtein = useMemo(() => getTotalProtein(), [items, getTotalProtein]);
+  const totalItemCount = useMemo(() => getTotalItemCount(), [items, getTotalItemCount]);
+  const discount = pricing.activeDiscount.amount;
+  const finalTotal = pricing.total;
+  const freeShippingThreshold = pricing.freeShippingThreshold;
   const progressToFreeShipping = useMemo(() => {
+    if (freeShippingThreshold <= 0) return 100;
     return Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100));
-  }, [subtotal]);
+  }, [subtotal, freeShippingThreshold]);
 
   const handleApplyPromo = useCallback(async (e) => {
     e.preventDefault();
@@ -173,7 +174,7 @@ export default function CartDrawer() {
                   </button>
                 </div>
               ) : (
-                items.map((item) => (
+                pricing.evaluatedItems.map((item) => (
                   <div key={`${item.productId || item.id}-${item.packType}`} className="pt-4 first:pt-0 flex gap-4 items-center">
                     <div className="relative w-16 h-16 rounded-md overflow-hidden bg-surface-container-lowest shrink-0 border border-surface-container">
                       <Image src={item.image || item.imageUrl} alt={item.name} fill className="object-cover" />
@@ -185,11 +186,16 @@ export default function CartDrawer() {
                       </h4>
                       <div className="flex items-center gap-2 mt-0.5">
                         <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-secondary-container text-on-secondary-container">
-                          {item.packType}
+                          {item.effectivePackType}
                         </span>
                         <span className="text-xs font-bold text-primary">
-                          {formatIDR(item.finalPrice || item.price)}
+                          {formatIDR(item.finalUnitPrice)}
                         </span>
+                        {item.discountRate > 0 && (
+                          <span className="text-[10px] text-outline line-through">
+                            {formatIDR(item.unitPrice)}
+                          </span>
+                        )}
                       </div>
 
                       {/* Quantity Stepper */}
@@ -266,6 +272,27 @@ export default function CartDrawer() {
                 )}
                 {promoError && <p className="text-[11px] text-error font-medium">{promoError}</p>}
 
+                {/* Stack Threshold & Non-Stacking Notices */}
+                {((pricing.qty3 > 0 && pricing.qty3 < 3) || (pricing.qty5 > 0 && pricing.qty5 < 5)) && (
+                  <p className="text-[11px] text-on-surface-variant bg-surface-container p-2 rounded-md">
+                    {pricing.qty3 > 0 && pricing.qty3 < 3
+                      ? `Tambah ${3 - pricing.qty3} item Starter Stack lagi untuk mengaktifkan diskon 8% (saat ini dihitung harga normal).`
+                      : `Tambah ${5 - pricing.qty5} item Pro Stack lagi untuk mengaktifkan diskon 15% (saat ini dihitung harga normal).`}
+                  </p>
+                )}
+
+                {pricing.bundleDiscount > 0 && pricing.voucherDiscount > 0 && (
+                  <p className="text-[11px] text-primary bg-secondary-container/60 p-2 rounded-md font-medium">
+                    Diskon stack &amp; voucher tidak dapat digabung — diskon terbesar ({pricing.activeDiscount.label}) diterapkan otomatis.
+                  </p>
+                )}
+
+                {!pricing.meetsMinOrder && (
+                  <p className="text-[11px] text-error bg-error-container/40 p-2 rounded-md font-semibold">
+                    Minimal belanja {formatIDR(pricing.minOrderAmount)} (kurang {formatIDR(pricing.minOrderAmount - subtotal)}).
+                  </p>
+                )}
+
                 {/* Subtotal Breakdown */}
                 <div className="space-y-1.5 text-xs">
                   <div className="flex justify-between text-on-surface-variant">
@@ -274,13 +301,13 @@ export default function CartDrawer() {
                   </div>
                   {discount > 0 && (
                     <div className="flex justify-between text-primary font-semibold">
-                      <span>Diskon Promo</span>
+                      <span>{pricing.activeDiscount.label || 'Diskon'}</span>
                       <span>-{formatIDR(discount)}</span>
                     </div>
                   )}
                   <div className="flex justify-between text-on-surface-variant">
                     <span>Estimasi Ongkir</span>
-                    <span>{subtotal >= freeShippingThreshold ? 'GRATIS' : formatIDR(15000)}</span>
+                    <span>{pricing.isFreeShipping ? 'GRATIS' : formatIDR(pricing.shippingCost)}</span>
                   </div>
                   <div className="flex justify-between text-base font-headline font-black text-on-surface pt-2 border-t border-surface-container">
                     <span>Total Pembayaran</span>

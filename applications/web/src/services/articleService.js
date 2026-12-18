@@ -2,58 +2,64 @@
 const EXTERNAL_API_URL = process.env.EXTERNAL_ARTICLES_API_URL || 'https://dummyjson.com/posts';
 const EXTERNAL_API_KEY = process.env.EXTERNAL_ARTICLES_API_KEY || 'ps_live_external_article_secret_key';
 
-// Artisanal Fallback Articles for High-Protein Bakery in case external API is unreachable offline
+// Curated Sports Nutrition Fallback Articles in case external API is unreachable offline
 const FALLBACK_ARTICLES = [
   {
     id: 1,
-    title: 'The Science of Whey Isolate in High-Protein Baking',
-    slug: 'science-of-whey-isolate-in-baking',
-    excerpt: 'Discover why ultra-filtered whey isolate creates the perfect tender crumb without turning your protein cookies into rubber bricks.',
-    content: `When baking with protein powder, texture is everything. Traditional whey concentrate can dry out dough, while pure isolate retains moisture when paired with brown butter and organic almond flour. 
+    title: 'Hydrolyzed Whey Isolate vs. Micellar Casein: Kapan Waktu Terbaik Konsumsinya?',
+    slug: 'whey-isolate-vs-micellar-casein-timing',
+    excerpt: 'Memahami kecepatan serap asam amino whey terhidrolisis pasca-latihan dibandingkan pelepasan bertahap micellar casein sebelum tidur.',
+    content: `Pemilihan jenis protein sangat menentukan efektivitas sintesis protein otot (MPS) sepanjang hari.
 
-### Why Temperature Matters
-Baking at 165°C rather than standard 180°C preserves the branched-chain amino acids (BCAAs) and prevents protein denaturation from hardening the crumb.
+### 1. Hydrolyzed Whey Isolate (Fast-Digesting)
+Memiliki rantai peptida yang sudah dipecah sebagian sehingga cepat diserap dalam 20–30 menit setelah latihan beban intensif.
 
-### The Secret: Rest the Dough
-Chilling the batch for at least 12 hours allows the complex starches to hydrate, giving our Protein Shack cookies their legendary soft, gooey center.`,
-    category: 'Baking Tips',
+### 2. Micellar Casein (Slow-Release)
+Membentuk gel alami di lambung yang melepaskan asam amino secara stabil hingga 7 jam—ideal dikonsumsi sebelum tidur untuk mencegah katabolisme otot.`,
+    category: 'Supplement Science',
     readingTime: '5 min read',
-    author: 'Chef Vincent - Master Baker',
+    author: 'Tim Riset Nutrisi Protein Shack',
     publishedAt: '24 Oct 2026',
-    image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
-    tags: ['Whey Isolate', 'Baking Science', 'Texture'],
+    image: 'https://images.unsplash.com/photo-1579722820308-d74e571900a9?auto=format&fit=crop&w=800&q=80',
+    tags: ['Whey Isolate', 'Casein', 'Muscle Building'],
   },
   {
     id: 2,
-    title: 'Pre-Workout Fuel: How Much Protein & Fast Carbs Do You Really Need?',
-    slug: 'pre-workout-fuel-protein-fast-carbs',
-    excerpt: 'Timing your macronutrients before heavy squats: pairing 20g of clean protein with dark cocoa antioxidants for maximum blood flow and pump.',
-    content: `Eating 45 minutes before training can make or break your session. A balanced 20g protein cookie paired with unrefined coconut nectar gives sustained glycogen release without insulin spikes.
+    title: 'Panduan Dosis Creatine Monohydrate & Pre-Workout untuk Kekuatan Maksimal',
+    slug: 'panduan-creatine-monohydrate-pre-workout',
+    excerpt: 'Cara kerja Creapure® 5g harian dalam meningkatkan cadangan ATP serta kombinasi Citrulline dan Beta-Alanine sebelum sesi compound lift.',
+    content: `Creatine monohydrate merupakan suplemen performa yang paling banyak teruji secara klinis untuk meningkatkan tenaga eksplosif.
 
-### The Role of Raw Cacao
-Our Aceh Gayo Espresso & Dark Mocha cookies use 85% single-origin cacao. Cacao flavanols increase nitric oxide production, expanding blood vessels and enhancing muscle oxygen delivery.`,
-    category: 'Nutrition & Gym',
+### Konsistensi Lebih Penting dari Timing
+Konsumsi rutin 5g setiap hari cukup untuk menjenuhkan cadangan fosfokreatin otot dalam 2–3 minggu tanpa perlu fase loading agresif.
+
+### Sinergi Pre-Workout
+Padukan dengan L-Citrulline untuk aliran darah optimal dan elektrolit agar hidrasi seluler tetap terjaga sepanjang latihan.`,
+    category: 'Training & Nutrition',
     readingTime: '4 min read',
-    author: 'Dr. Sarah Gym Nutritionist',
+    author: 'Coach Raka — Strength Specialist',
     publishedAt: '22 Oct 2026',
-    image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80',
-    tags: ['Pre-Workout', 'Macronutrients', 'Nitric Oxide'],
+    image: 'https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&fit=crop&w=800&q=80',
+    tags: ['Creatine', 'Pre-Workout', 'Strength'],
   },
   {
     id: 3,
-    title: '5 Myths About Sugar-Free Sweets Debunked',
-    slug: '5-myths-sugar-free-sweets-debunked',
-    excerpt: 'Why plant-based erythritol and monk fruit extracts protect your gut biome while satisfying your midnight sweet tooth cravings.',
-    content: `Many people believe sugar-free means full of artificial chemicals. At Protein Shack, we use organic erythritol and monk fruit that pass through the body without spiking blood glucose.
+    title: 'Peran Elektrolit & Omega-3 dalam Pemulihan Otot dan Sendi Atlet',
+    slug: 'elektrolit-omega-3-pemulihan-otot',
+    excerpt: 'Menghindari kram dan kelelahan dini dengan keseimbangan natrium-kalium-magnesium serta manfaat EPA/DHA untuk inflamasi pasca-latihan.',
+    content: `Latihan di iklim tropis menyebabkan tubuh kehilangan elektrolit esensial dalam jumlah besar melalui keringat.
 
-1. **Myth 1: Sugar-free means zero flavor.** False! Brown butter and real Madagascar vanilla bean carry 90% of the dessert aroma.
-2. **Myth 2: It causes energy crashes.** Quite the opposite: with zero sucrose, your energy remains stable throughout the afternoon.`,
-    category: 'Healthy Living',
+### 1. Hidrasi Seluler Optimal
+Mengisi kembali natrium, kalium, dan magnesium menjaga kontraksi otot tetap stabil dan mencegah penurunan fokus di akhir sesi latihan.
+
+### 2. Pemulihan Sendi dengan Omega-3
+Asupan EPA dan DHA harian membantu meredakan inflamasi sendi dan mendukung pemulihan jaringan setelah volume latihan tinggi.`,
+    category: 'Recovery',
     readingTime: '6 min read',
-    author: 'Elena Health Specialist',
+    author: 'Dr. Sarah — Sports Nutritionist',
     publishedAt: '18 Oct 2026',
-    image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80',
-    tags: ['Sugar-Free', 'Keto', 'Gut Health'],
+    image: 'https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&w=800&q=80',
+    tags: ['Hydration', 'Omega-3', 'Recovery'],
   },
 ];
 
@@ -79,12 +85,12 @@ export async function fetchExternalArticles() {
         slug: post.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, ''),
         excerpt: post.body.substring(0, 140) + '...',
         content: post.body,
-        category: post.tags?.[0] ? post.tags[0].toUpperCase() : 'Baking Stories',
+        category: post.tags?.[0] ? post.tags[0].toUpperCase() : 'Sports Nutrition',
         readingTime: `${Math.ceil(post.body.length / 250)} min read`,
         author: 'Protein Shack Editorial',
         publishedAt: '24 Oct 2026',
         image: FALLBACK_ARTICLES[idx % FALLBACK_ARTICLES.length].image,
-        tags: post.tags || ['Protein', 'Artisanal'],
+        tags: post.tags || ['Protein', 'Fitness', 'Recovery'],
       }));
     }
 

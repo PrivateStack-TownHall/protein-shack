@@ -10,7 +10,7 @@ Workspace inti aplikasi **Protein Shack** yang menaungi layanan backend REST API
 applications/
 ├── api/                 # Express.js REST API (ESM), Prisma 5 ORM, PostgreSQL & Swagger (/api/docs)
 ├── web/                 # Next.js 14 App Router, Tailwind CSS, Zustand, TanStack Query & Table
-├── run-tests.js         # Full-Stack Integration & E2E Test Suite (API + Web + RBAC)
+│   └── run-tests.js     # Full-Stack Integration & E2E Test Suite (API + Web + RBAC)
 └── README.md            # Dokumentasi workspace applications
 ```
 
@@ -35,6 +35,16 @@ npm run db:studio
 # Menjalankan full-stack test suite (pastikan backend & frontend aktif)
 npm test
 ```
+
+---
+
+## 👥 Akun Seed Awal (RBAC)
+
+| Role | Email | Password | Hak Akses & Fitur |
+| :--- | :--- | :--- | :--- |
+| **ADMIN** | `vincent@owner.com` (Owner) / `admin@mail.com` | `123` | Backoffice (`/admin/*`), CRUD Produk, Manajemen Resi, Diskon |
+| **MEMBER** | `tests@mail.com` / `dino@mail.com` / `dina@mail.com` | `123` | Portal Member (`/member/*`), Multi-Address Book (`/member/addresses`), Riwayat Pesanan |
+| **GUEST** | - | - | Belanja instan tanpa password, Live Order Tracking via `trackingToken` |
 
 ---
 

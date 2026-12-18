@@ -25,7 +25,7 @@ export const getCategories = async (req, res) => {
   } catch (error) {
     return res.status(500).json({
       success: false,
-      message: 'Gagal memuat kategori biskuit.',
+      message: 'Gagal memuat kategori produk.',
       error: error.message,
     });
   }

@@ -10,6 +10,7 @@ const router = Router();
 
 router.get('/', getProducts);
 router.get('/featured', getFeatured);
+router.get('/new-arrivals', getFreshBatch);
 router.get('/fresh-batch', getFreshBatch);
 router.get('/:slug', getProductBySlug);
 

@@ -65,21 +65,21 @@ export default async function BlogDetailPage({ params }) {
         </div>
       )}
 
-      {/* Recommended Box CTA */}
+      {/* Recommended Stack CTA */}
       <div className="bg-surface-container-low rounded-3xl p-6 sm:p-8 border border-surface-container flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="space-y-1 text-center sm:text-left">
           <h3 className="font-headline font-bold text-lg text-on-surface">
-            Siap Mencoba Biskuit Tinggi Protein?
+            Siap Lengkapi Kebutuhan Protein &amp; Latihanmu?
           </h3>
           <p className="text-xs text-on-surface-variant">
-            Pesan batch biskuit segar kami yang dipanggang dengan whey isolate premium hari ini.
+            Jelajahi whey isolate, creatine murni, camilan protein, hingga gear latihan teruji lab hari ini.
           </p>
         </div>
         <Link
-          href="/cookies"
+          href="/products"
           className="px-6 py-3 rounded-full bg-primary text-on-primary font-headline font-bold text-xs shadow-md shrink-0 hover:bg-primary-container transition-all"
         >
-          Lihat Katalog Biskuit
+          Lihat Katalog Produk
         </Link>
       </div>
     </article>

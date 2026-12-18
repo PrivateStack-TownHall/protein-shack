@@ -1,5 +1,10 @@
 import prisma from '../config/db.js';
-import { calculatePackPrice } from './cartController.js';
+import {
+  evaluateBundleDiscounts,
+  resolveBestDiscount,
+  normalizePackType,
+} from './cartController.js';
+import { loadPublicSettingsMap } from './settingsController.js';
 
 export const createOrder = async (req, res) => {
   try {
@@ -32,62 +37,72 @@ export const createOrder = async (req, res) => {
       });
     }
 
-    // Calculate subtotal from database prices for security
-    let subtotal = 0;
-    const orderItemsData = [];
+    const settings = await loadPublicSettingsMap();
 
+    // Calculate subtotal & bundle discounts from database prices for security
+    const resolvedInputs = [];
     for (const item of items) {
+      const qty = Number(item.quantity || 0);
+      if (!item.productId || !Number.isFinite(qty) || qty <= 0) {
+        return res.status(400).json({ success: false, message: 'Item atau kuantitas produk tidak valid.' });
+      }
       const product = await prisma.product.findUnique({ where: { id: item.productId } });
       if (!product) {
-        return res.status(400).json({ success: false, message: `Biskuit id ${item.productId} tidak ditemukan.` });
+        return res.status(400).json({ success: false, message: `Produk id ${item.productId} tidak ditemukan.` });
       }
-
-      const itemPrice = calculatePackPrice(product.price, item.packType || 'single');
-      const itemSubtotal = itemPrice * Number(item.quantity);
-      subtotal += itemSubtotal;
-
-      orderItemsData.push({
+      resolvedInputs.push({
+        product,
         productId: product.id,
-        productName: product.name,
-        productImage: product.image,
-        price: itemPrice,
-        quantity: Number(item.quantity),
-        packType: item.packType || 'single',
+        unitPrice: product.price,
+        quantity: qty,
+        packType: normalizePackType(item.packType),
       });
     }
 
-    // Apply voucher if present
-    let discount = 0;
+    const { rawSubtotal, bundleDiscount, items: evaluatedItems } = evaluateBundleDiscounts(resolvedInputs);
+
+    if (settings.min_order_amount > 0 && rawSubtotal < settings.min_order_amount) {
+      return res.status(400).json({
+        success: false,
+        message: `Minimum belanja adalah Rp ${settings.min_order_amount.toLocaleString('id-ID')}.`,
+      });
+    }
+
+    const orderItemsData = evaluatedItems.map((item) => ({
+      productId: item.product.id,
+      productName: item.product.name,
+      productImage: item.product.image,
+      price: item.unitPrice,
+      quantity: item.quantity,
+      packType: item.effectivePackType,
+    }));
+
+    // Validate voucher & apply non-stacking best discount
+    let validVoucher = null;
     if (voucherCode) {
       const voucher = await prisma.voucher.findUnique({
-        where: { code: voucherCode.toUpperCase() },
+        where: { code: String(voucherCode).trim().toUpperCase() },
       });
-      if (voucher && voucher.isActive && subtotal >= voucher.minSpend) {
-        if (voucher.discountType === 'PERCENT') {
-          discount = (subtotal * voucher.discountValue) / 100;
-          if (voucher.maxDiscount && discount > voucher.maxDiscount) {
-            discount = voucher.maxDiscount;
-          }
-        } else {
-          discount = voucher.discountValue;
-        }
-        discount = Math.min(discount, subtotal);
-        // Increment usage count
-        await prisma.voucher.update({
-          where: { id: voucher.id },
-          data: { usageCount: { increment: 1 } },
-        });
+      const isNotExpired = !voucher?.expiryDate || new Date(voucher.expiryDate) >= new Date();
+      if (voucher && voucher.isActive && isNotExpired && rawSubtotal >= voucher.minSpend) {
+        validVoucher = voucher;
       }
     }
 
-    // Check free shipping threshold
-    const freeShippingSetting = await prisma.siteSetting.findUnique({
-      where: { key: 'free_shipping_threshold' },
-    });
-    const freeShippingThreshold = freeShippingSetting ? parseFloat(freeShippingSetting.value) : 150000;
-    const finalShippingCost = subtotal >= freeShippingThreshold ? 0 : Number(shippingCost);
+    const activeDiscount = resolveBestDiscount(rawSubtotal, bundleDiscount, validVoucher);
+    const discount = activeDiscount.amount;
 
-    const total = subtotal - discount + finalShippingCost;
+    if (activeDiscount.voucherApplied && validVoucher) {
+      await prisma.voucher.update({
+        where: { id: validVoucher.id },
+        data: { usageCount: { increment: 1 } },
+      });
+    }
+
+    const finalShippingCost =
+      rawSubtotal >= settings.free_shipping_threshold ? 0 : settings.standard_shipping_fee;
+
+    const total = Math.max(0, rawSubtotal - discount + finalShippingCost);
 
     // Generate unique order number: PS-YYYYMMDD-XXXX
     const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
@@ -101,10 +116,10 @@ export const createOrder = async (req, res) => {
         guestEmail,
         guestName,
         guestPhone,
-        status: 'PENDING',
+        status: 'PENDING_PAYMENT',
         paymentStatus: 'UNPAID',
         paymentMethod,
-        subtotal: Math.round(subtotal),
+        subtotal: Math.round(rawSubtotal),
         discount: Math.round(discount),
         shippingCost: Math.round(finalShippingCost),
         total: Math.round(total),
@@ -132,7 +147,7 @@ export const createOrder = async (req, res) => {
 
     return res.status(201).json({
       success: true,
-      message: 'Pesanan biskuit berhasil dibuat! Kami sedang menyiapkan batch Anda.',
+      message: 'Pesanan berhasil dibuat! Kami sedang menyiapkan paket Anda.',
       order,
     });
   } catch (error) {

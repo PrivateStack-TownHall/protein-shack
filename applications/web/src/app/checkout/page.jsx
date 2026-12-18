@@ -17,7 +17,6 @@ import {
 import { useCartStore } from '@/stores/useCartStore';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { formatIDR } from '@/lib/utils';
-import { calculateShippingCost } from '@/services/hybridCartEngine';
 
 const checkoutSchema = z.object({
   recipientName: z.string().min(2, 'Nama lengkap minimal 2 karakter'),
@@ -35,14 +34,16 @@ const checkoutSchema = z.object({
 export default function CheckoutPage() {
   const router = useRouter();
   const { user } = useAuthStore();
-  const { items, getSubtotal, clearCart } = useCartStore();
+  const { items, voucher, rules, getPricingSummary, clearCart } = useCartStore();
 
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
-  const subtotal = useMemo(() => getSubtotal(), [items]);
-  const shippingCost = useMemo(() => calculateShippingCost({ subtotal }), [subtotal]);
-  const finalTotal = useMemo(() => subtotal + shippingCost, [subtotal, shippingCost]);
+  const pricing = useMemo(() => getPricingSummary(), [items, voucher, rules, getPricingSummary]);
+  const subtotal = pricing.rawSubtotal;
+  const discount = pricing.activeDiscount.amount;
+  const shippingCost = pricing.shippingCost;
+  const finalTotal = pricing.total;
 
   const {
     register,
@@ -70,6 +71,11 @@ export default function CheckoutPage() {
       return;
     }
 
+    if (!pricing.meetsMinOrder) {
+      setErrorMessage(`Minimal belanja adalah ${formatIDR(pricing.minOrderAmount)}.`);
+      return;
+    }
+
     setLoading(true);
     setErrorMessage('');
 
@@ -77,11 +83,11 @@ export default function CheckoutPage() {
       const payload = {
         ...formData,
         userId: user?.id || null,
-        shippingCost,
+        voucherCode: voucher?.code || null,
         items: items.map((i) => ({
           productId: i.productId || i.id,
           name: i.name || i.productName,
-          price: i.price || i.finalPrice,
+          price: i.unitPrice || i.price || i.finalPrice,
           quantity: i.quantity || 1,
           image: i.image || i.imageUrl,
           packType: i.packType || 'single',
@@ -107,7 +113,7 @@ export default function CheckoutPage() {
     } finally {
       setLoading(false);
     }
-  }, [items, shippingCost, user, clearCart, router]);
+  }, [items, pricing.meetsMinOrder, pricing.minOrderAmount, user, voucher, clearCart, router]);
 
   return (
     <div className="min-h-screen bg-surface py-12 px-4 sm:px-6 lg:px-8">
@@ -241,24 +247,38 @@ export default function CheckoutPage() {
               </h3>
 
               <div className="divide-y divide-outline-variant/20 max-h-60 overflow-y-auto">
-                {items.map((item) => (
-                  <div key={item.id || item.productId} className="py-3 flex items-center justify-between text-xs">
+                {pricing.evaluatedItems.map((item) => (
+                  <div key={`${item.productId || item.id}-${item.packType}`} className="py-3 flex items-center justify-between text-xs">
                     <div>
                       <p className="font-bold text-on-surface">{item.name || item.productName}</p>
-                      <p className="text-on-surface-variant">Jumlah: {item.quantity}</p>
+                      <p className="text-on-surface-variant">
+                        Jumlah: {item.quantity} • {item.effectivePackType}
+                      </p>
                     </div>
                     <p className="font-bold text-on-surface">
-                      Rp {((item.price || item.finalPrice) * item.quantity).toLocaleString('id-ID')}
+                      Rp {item.rawLineSubtotal.toLocaleString('id-ID')}
                     </p>
                   </div>
                 ))}
               </div>
+
+              {!pricing.meetsMinOrder && (
+                <div className="p-3 rounded-md bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+                  Minimal belanja toko adalah Rp {pricing.minOrderAmount.toLocaleString('id-ID')}.
+                </div>
+              )}
 
               <div className="space-y-2 text-xs pt-4 border-t border-outline-variant/20">
                 <div className="flex justify-between text-on-surface-variant">
                   <span>Subtotal Produk:</span>
                   <span>Rp {subtotal.toLocaleString('id-ID')}</span>
                 </div>
+                {discount > 0 && (
+                  <div className="flex justify-between text-primary font-semibold">
+                    <span>{pricing.activeDiscount.label || 'Diskon'}:</span>
+                    <span>-Rp {discount.toLocaleString('id-ID')}</span>
+                  </div>
+                )}
                 <div className="flex justify-between text-on-surface-variant">
                   <span>Ongkos Kirim:</span>
                   <span>{shippingCost === 0 ? 'Gratis Ongkir' : `Rp ${shippingCost.toLocaleString('id-ID')}`}</span>
@@ -271,7 +291,7 @@ export default function CheckoutPage() {
 
               <button
                 type="submit"
-                disabled={loading}
+                disabled={loading || !pricing.meetsMinOrder}
                 className="w-full py-4 rounded-md bg-primary hover:bg-primary-dark text-white font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {loading ? (

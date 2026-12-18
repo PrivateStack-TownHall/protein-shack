@@ -47,7 +47,7 @@ export default function ProductCard({ product }) {
       </div>
 
       {/* Product Image */}
-      <Link href={`/cookies/${product.slug}`} className="block relative my-3 overflow-hidden rounded-md bg-surface-container-lowest p-2">
+      <Link href={`/products/${product.slug}`} className="block relative my-3 overflow-hidden rounded-md bg-surface-container-lowest p-2">
         <div className="aspect-square relative w-full overflow-hidden rounded-md">
           <Image
             src={product.image}
@@ -67,7 +67,7 @@ export default function ProductCard({ product }) {
           <span className="text-[11px] truncate max-w-[120px]">{product.weight || product.flavor || product.category?.name}</span>
         </div>
 
-        <Link href={`/cookies/${product.slug}`}>
+        <Link href={`/products/${product.slug}`}>
           <h3 className="font-headline font-bold text-base text-on-surface group-hover:text-primary transition-colors line-clamp-1">
             {product.name}
           </h3>
