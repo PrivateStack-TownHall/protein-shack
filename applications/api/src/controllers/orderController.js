@@ -1,0 +1,209 @@
+import prisma from '../config/db.js';
+import { calculatePackPrice } from './cartController.js';
+
+export const createOrder = async (req, res) => {
+  try {
+    const userId = req.user ? req.user.id : null;
+    const {
+      guestEmail,
+      guestName,
+      guestPhone,
+      items,
+      shippingAddress,
+      shippingCourier = 'JNE Regular',
+      shippingCost = 15000,
+      paymentMethod = 'MANUAL_TRANSFER',
+      voucherCode,
+      notes,
+    } = req.body;
+
+    if (!items || !Array.isArray(items) || items.length === 0) {
+      return res.status(400).json({ success: false, message: 'Keranjang belanja kosong.' });
+    }
+
+    if (!shippingAddress) {
+      return res.status(400).json({ success: false, message: 'Alamat pengiriman diperlukan.' });
+    }
+
+    if (!userId && (!guestEmail || !guestName || !guestPhone)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Data pembeli (nama, email, telepon) harus diisi untuk checkout sebagai tamu.',
+      });
+    }
+
+    // Calculate subtotal from database prices for security
+    let subtotal = 0;
+    const orderItemsData = [];
+
+    for (const item of items) {
+      const product = await prisma.product.findUnique({ where: { id: item.productId } });
+      if (!product) {
+        return res.status(400).json({ success: false, message: `Biskuit id ${item.productId} tidak ditemukan.` });
+      }
+
+      const itemPrice = calculatePackPrice(product.price, item.packType || 'single');
+      const itemSubtotal = itemPrice * Number(item.quantity);
+      subtotal += itemSubtotal;
+
+      orderItemsData.push({
+        productId: product.id,
+        productName: product.name,
+        productImage: product.image,
+        price: itemPrice,
+        quantity: Number(item.quantity),
+        packType: item.packType || 'single',
+      });
+    }
+
+    // Apply voucher if present
+    let discount = 0;
+    if (voucherCode) {
+      const voucher = await prisma.voucher.findUnique({
+        where: { code: voucherCode.toUpperCase() },
+      });
+      if (voucher && voucher.isActive && subtotal >= voucher.minSpend) {
+        if (voucher.discountType === 'PERCENT') {
+          discount = (subtotal * voucher.discountValue) / 100;
+          if (voucher.maxDiscount && discount > voucher.maxDiscount) {
+            discount = voucher.maxDiscount;
+          }
+        } else {
+          discount = voucher.discountValue;
+        }
+        discount = Math.min(discount, subtotal);
+        // Increment usage count
+        await prisma.voucher.update({
+          where: { id: voucher.id },
+          data: { usageCount: { increment: 1 } },
+        });
+      }
+    }
+
+    // Check free shipping threshold
+    const freeShippingSetting = await prisma.siteSetting.findUnique({
+      where: { key: 'free_shipping_threshold' },
+    });
+    const freeShippingThreshold = freeShippingSetting ? parseFloat(freeShippingSetting.value) : 150000;
+    const finalShippingCost = subtotal >= freeShippingThreshold ? 0 : Number(shippingCost);
+
+    const total = subtotal - discount + finalShippingCost;
+
+    // Generate unique order number: PS-YYYYMMDD-XXXX
+    const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+    const orderNumber = `PS-${dateStr}-${randomSuffix}`;
+
+    const order = await prisma.order.create({
+      data: {
+        orderNumber,
+        userId,
+        guestEmail,
+        guestName,
+        guestPhone,
+        status: 'PENDING',
+        paymentStatus: 'UNPAID',
+        paymentMethod,
+        subtotal: Math.round(subtotal),
+        discount: Math.round(discount),
+        shippingCost: Math.round(finalShippingCost),
+        total: Math.round(total),
+        totalAmount: Math.round(total),
+        shippingAddress,
+        courierName: shippingCourier || 'JNE Regular',
+        shippingCourier: shippingCourier || 'JNE Regular',
+        notes,
+        items: {
+          create: orderItemsData,
+        },
+      },
+      include: {
+        items: true,
+      },
+    });
+
+    // Clear user cart if userId provided
+    if (userId) {
+      const cart = await prisma.cart.findUnique({ where: { userId } });
+      if (cart) {
+        await prisma.cartItem.deleteMany({ where: { cartId: cart.id } });
+      }
+    }
+
+    return res.status(201).json({
+      success: true,
+      message: 'Pesanan biskuit berhasil dibuat! Kami sedang menyiapkan batch Anda.',
+      order,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: 'Gagal membuat pesanan.',
+      error: error.message,
+    });
+  }
+};
+
+export const getMyOrders = async (req, res) => {
+  try {
+    const orders = await prisma.order.findMany({
+      where: { userId: req.user.id },
+      include: { items: true },
+      orderBy: { createdAt: 'desc' },
+    });
+
+    return res.json({
+      success: true,
+      count: orders.length,
+      orders,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: 'Gagal memuat riwayat pesanan.',
+      error: error.message,
+    });
+  }
+};
+
+export const getOrderByIdOrNumber = async (req, res) => {
+  try {
+    const { identifier } = req.params;
+
+    const order = await prisma.order.findFirst({
+      where: {
+        OR: [{ id: identifier }, { orderNumber: identifier }],
+      },
+      include: {
+        items: true,
+        user: { select: { id: true, name: true, email: true, phone: true } },
+      },
+    });
+
+    if (!order) {
+      return res.status(404).json({
+        success: false,
+        message: 'Pesanan tidak ditemukan.',
+      });
+    }
+
+    // If order belongs to a user, make sure only that user or ADMIN can see full details
+    if (order.userId && req.user && req.user.role !== 'ADMIN' && req.user.id !== order.userId) {
+      return res.status(403).json({
+        success: false,
+        message: 'Akses dilarang untuk melihat pesanan ini.',
+      });
+    }
+
+    return res.json({
+      success: true,
+      order,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: 'Gagal memuat informasi pesanan.',
+      error: error.message,
+    });
+  }
+};
