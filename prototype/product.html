@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Triple Chocolate Chunk Protein Cookie | Protein Shack</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="./tailwind-config.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+  <!-- TopNavBar -->
+  <nav class="sticky top-0 w-full z-50 bg-stone-50/85 backdrop-blur-xl shadow-sm transition-colors duration-300">
+    <div class="flex justify-between items-center px-6 md:px-8 py-4 max-w-7xl mx-auto font-['Plus_Jakarta_Sans'] tracking-tight">
+      <a href="./index.html" class="flex items-center gap-3">
+        <img src="./assets/logo.png" alt="Protein Shack" class="h-9 w-9 rounded-full object-cover" />
+        <span class="text-2xl font-extrabold text-[#4A2C1A]">Protein Shack</span>
+      </a>
+      <div class="hidden md:flex gap-8 items-center text-sm font-medium">
+        <a data-nav="index.html" class="text-[#4A2C1A] hover:text-[#8B5E3C] transition-colors" href="./index.html">Home</a>
+        <a data-nav="cookies.html" class="text-[#4A2C1A] hover:text-[#8B5E3C] transition-colors" href="./cookies.html">Cookies</a>
+        <a data-nav="freshly-baked.html" class="text-[#4A2C1A] hover:text-[#8B5E3C] transition-colors" href="./freshly-baked.html">Freshly Baked</a>
+        <a data-nav="blog.html" class="text-[#4A2C1A] hover:text-[#8B5E3C] transition-colors" href="./blog.html">Blog</a>
+        <a data-nav="about.html" class="text-[#4A2C1A] hover:text-[#8B5E3C] transition-colors" href="./about.html">About Us</a>
+        <a data-nav="contact.html" class="text-[#4A2C1A] hover:text-[#8B5E3C] transition-colors" href="./contact.html">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="./cart.html" aria-label="Shopping Cart" class="relative p-2 text-[#8B5E3C] hover:scale-105 transition-transform duration-200">
+          <span class="material-symbols-outlined">shopping_cart</span>
+          <span data-cart-badge class="absolute -top-0.5 -right-0.5 bg-primary text-on-primary text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2 text-[#4A2C1A] rounded-full hover:bg-surface-container">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-outline-variant/20 bg-surface px-6 py-4 space-y-3 font-['Plus_Jakarta_Sans'] text-sm font-semibold">
+      <a data-nav="index.html" class="block py-1.5 text-[#4A2C1A]" href="./index.html">Home</a>
+      <a data-nav="cookies.html" class="block py-1.5 text-[#4A2C1A]" href="./cookies.html">Cookies</a>
+      <a data-nav="freshly-baked.html" class="block py-1.5 text-[#4A2C1A]" href="./freshly-baked.html">Freshly Baked</a>
+      <a data-nav="blog.html" class="block py-1.5 text-[#4A2C1A]" href="./blog.html">Blog</a>
+      <a data-nav="about.html" class="block py-1.5 text-[#4A2C1A]" href="./about.html">About Us</a>
+      <a data-nav="contact.html" class="block py-1.5 text-[#4A2C1A]" href="./contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-6 md:px-12 pt-8 md:pt-16 pb-24">
+    <!-- Breadcrumb -->
+    <nav class="mb-12 flex items-center gap-2 text-sm text-on-surface-variant font-medium">
+      <a class="hover:text-primary transition-colors" href="./index.html">Home</a>
+      <span class="material-symbols-outlined text-xs">chevron_right</span>
+      <a class="hover:text-primary transition-colors" href="./cookies.html">Protein Cookies</a>
+      <span class="material-symbols-outlined text-xs">chevron_right</span>
+      <span class="text-on-surface">Triple Chocolate Chunk</span>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+      <!-- Hero Image Section -->
+      <div class="lg:col-span-7 space-y-6 relative group">
+        <div class="relative">
+          <div class="absolute -top-10 -left-10 w-64 h-64 bg-primary-fixed/20 rounded-full blur-3xl opacity-50 -z-10"></div>
+          <div class="absolute -bottom-10 -right-10 w-64 h-64 bg-tertiary-fixed/20 rounded-full blur-3xl opacity-50 -z-10"></div>
+          <div class="bg-surface-container-low rounded-xl overflow-hidden aspect-square flex items-center justify-center p-8 md:p-16">
+            <img
+              id="main-product-image"
+              alt="Triple Chocolate Chunk Protein Cookie"
+              class="w-full h-full object-contain transform group-hover:scale-105 cubic-bezier-transition drop-shadow-2xl"
+              src="./assets/images/img-40.png"
+            />
+          </div>
+          <div class="absolute top-6 left-6 bg-tertiary-container text-on-tertiary-container px-4 py-1.5 rounded-full text-xs font-bold tracking-widest font-headline uppercase shadow-lg">
+            30G PROTEIN • BESTSELLER
+          </div>
+        </div>
+
+        <!-- Thumbnail Strip -->
+        <div class="flex items-center gap-4">
+          <button
+            type="button"
+            data-thumb="./assets/images/img-40.png"
+            class="w-20 h-20 rounded-xl bg-surface-container-low p-2 border-2 border-primary opacity-100 transition-all overflow-hidden"
+          >
+            <img alt="Triple Chocolate Chunk view 1" class="w-full h-full object-cover rounded-lg" src="./assets/images/img-40.png" />
+          </button>
+          <button
+            type="button"
+            data-thumb="./assets/images/img-31.png"
+            class="w-20 h-20 rounded-xl bg-surface-container-low p-2 opacity-60 hover:opacity-100 transition-all overflow-hidden"
+          >
+            <img alt="Triple Chocolate Chunk close-up" class="w-full h-full object-cover rounded-lg" src="./assets/images/img-31.png" />
+          </button>
+          <button
+            type="button"
+            data-thumb="./assets/images/img-38.png"
+            class="w-20 h-20 rounded-xl bg-surface-container-low p-2 opacity-60 hover:opacity-100 transition-all overflow-hidden"
+          >
+            <img alt="Triple Chocolate Chunk broken texture" class="w-full h-full object-cover rounded-lg" src="./assets/images/img-38.png" />
+          </button>
+        </div>
+      </div>
+
+      <!-- Content Section -->
+      <div class="lg:col-span-5 flex flex-col gap-7">
+        <div>
+          <h1 class="text-4xl md:text-5xl font-headline font-extrabold text-on-background leading-tight tracking-tight mb-4">
+            Triple Chocolate Chunk Protein Cookie
+          </h1>
+          <div class="flex items-center gap-4 mb-5">
+            <div class="flex items-center text-primary">
+              <span class="material-symbols-outlined text-lg material-symbols-filled">star</span>
+              <span class="material-symbols-outlined text-lg material-symbols-filled">star</span>
+              <span class="material-symbols-outlined text-lg material-symbols-filled">star</span>
+              <span class="material-symbols-outlined text-lg material-symbols-filled">star</span>
+              <span class="material-symbols-outlined text-lg material-symbols-filled">star_half</span>
+            </div>
+            <span class="text-sm font-semibold text-on-surface-variant font-headline">4.9 (1,240 Athlete Reviews)</span>
+          </div>
+
+          <!-- Macro Badges -->
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary text-xs font-bold font-headline">30g Protein</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-surface-container-highest text-primary text-xs font-bold font-headline">290 kcal</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold font-headline">Low Sugar (3g)</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-xs font-bold font-headline">90g Ready-Made</span>
+          </div>
+
+          <div class="text-3xl font-headline font-bold text-primary flex items-baseline gap-3">
+            <span id="product-price">Rp 45.000</span>
+            <span class="text-sm font-medium text-on-surface-variant line-through">Rp 55.000</span>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <p class="text-base text-on-surface-variant leading-relaxed">
+            Engineered for post-workout recovery without sacrificing bakery indulgence. Hand-folded with <span class="font-bold text-on-surface">100% hydrolyzed whey isolate</span>, 70% dark chocolate chunks, and zero refined sugar.
+          </p>
+        </div>
+
+        <!-- Pack Selector -->
+        <div>
+          <h3 class="font-headline font-bold text-sm text-primary uppercase tracking-wider mb-3">Select Pack Size</h3>
+          <div class="grid grid-cols-3 gap-3">
+            <button type="button" data-pack-option data-price="45000" data-pack-label="Single (90g)" data-pack-id="single" class="py-3 px-3 rounded-xl bg-primary text-on-primary font-headline font-bold text-xs transition-all">
+              Single (90g)<br /><span class="opacity-80 font-normal">Rp 45.000</span>
+            </button>
+            <button type="button" data-pack-option data-price="170000" data-pack-label="Box of 4 (360g)" data-pack-id="box4" class="py-3 px-3 rounded-xl bg-surface-container-highest text-on-surface font-headline font-bold text-xs hover:bg-secondary-container transition-all">
+              Box of 4<br /><span class="opacity-80 font-normal">Rp 170.000</span>
+            </button>
+            <button type="button" data-pack-option data-price="249000" data-pack-label="Box of 6 (540g)" data-pack-id="box6" class="py-3 px-3 rounded-xl bg-surface-container-highest text-on-surface font-headline font-bold text-xs hover:bg-secondary-container transition-all">
+              Box of 6<br /><span class="opacity-80 font-normal">Rp 249.000</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bento Grid Style Ingredients / Macros -->
+        <div class="bg-surface-container rounded-lg p-6">
+          <h3 class="font-headline font-bold text-on-surface mb-4">Nutrition &amp; Clean Fuel</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="flex flex-col items-center gap-1 p-3 bg-surface-container-lowest rounded-lg text-center">
+              <span class="font-headline font-extrabold text-primary text-lg">30g</span>
+              <span class="text-xs font-bold font-headline">Whey Protein</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 p-3 bg-surface-container-lowest rounded-lg text-center">
+              <span class="font-headline font-extrabold text-primary text-lg">22g</span>
+              <span class="text-xs font-bold font-headline">Oat Carbs</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 p-3 bg-surface-container-lowest rounded-lg text-center">
+              <span class="font-headline font-extrabold text-primary text-lg">9g</span>
+              <span class="text-xs font-bold font-headline">Healthy Fat</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 p-3 bg-surface-container-lowest rounded-lg text-center">
+              <span class="font-headline font-extrabold text-primary text-lg">3g</span>
+              <span class="text-xs font-bold font-headline">Low Sugar</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Purchase Section -->
+        <div class="flex flex-col gap-4 mt-2">
+          <div class="flex items-center gap-4">
+            <div class="flex items-center bg-surface-container-highest rounded-full px-4 py-2 h-14">
+              <button id="qty-minus" type="button" aria-label="Decrease quantity" class="w-8 h-8 flex items-center justify-center text-primary hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined">remove</span>
+              </button>
+              <span id="product-qty" class="w-10 text-center font-bold text-lg">1</span>
+              <button id="qty-plus" type="button" aria-label="Increase quantity" class="w-8 h-8 flex items-center justify-center text-primary hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined">add</span>
+              </button>
+            </div>
+            <button
+              id="add-to-cart-main"
+              type="button"
+              data-add-to-cart
+              data-use-page-qty
+              data-id="triple-choco-single"
+              data-name="Triple Chocolate Chunk Protein Cookie"
+              data-price="45000"
+              data-pack="Single (90g)"
+              data-subtitle="30g Protein • Dark, milk, and white chocolate chunks in high-protein whey cocoa dough."
+              data-image="./assets/images/img-40.png"
+              class="flex-1 bg-primary-container text-on-primary-container h-14 rounded-full font-headline font-bold text-lg hover:scale-[1.02] active:scale-[0.98] cubic-bezier-transition shadow-lg shadow-primary/20"
+            >
+              Add to Cart
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-6 mt-2 py-4 border-t border-outline-variant/10">
+            <div class="flex items-center gap-2 text-on-surface-variant text-sm">
+              <span class="material-symbols-outlined text-primary text-base">local_shipping</span>
+              Free shipping over Rp 200.000
+            </div>
+            <div class="flex items-center gap-2 text-on-surface-variant text-sm">
+              <span class="material-symbols-outlined text-primary text-base">schedule</span>
+              Baked Fresh Daily
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sensory & Nutrition Section -->
+    <section class="mt-28">
+      <div class="bg-primary text-on-primary rounded-xl overflow-hidden relative p-8 md:p-16">
+        <div class="absolute top-0 right-0 w-1/2 h-full opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white to-transparent pointer-events-none"></div>
+        <div class="max-w-3xl relative z-10">
+          <h2 class="text-3xl md:text-4xl font-headline font-extrabold mb-8">The "Doughy" Macro Experience</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div>
+              <h4 class="font-headline font-bold text-primary-fixed mb-2">Soft &amp; Chewy Center</h4>
+              <p class="text-on-primary-container/85 leading-relaxed">Our low-temperature whey baking method preserves moisture and protein bioavailability—zero chalky or dry protein-bar texture.</p>
+            </div>
+            <div>
+              <h4 class="font-headline font-bold text-primary-fixed mb-2">Hand-Cut Dark Chocolate</h4>
+              <p class="text-on-primary-container/85 leading-relaxed">Rich 70% dark chocolate chunks paired with slow-digesting oat flour provide sustained energy before or after heavy training.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upsell Carousel -->
+    <section class="mt-28">
+      <div class="flex justify-between items-end mb-12">
+        <h2 class="text-3xl font-headline font-bold text-on-background">Pairs Well With...</h2>
+        <a class="text-primary font-bold font-headline border-b-2 border-primary-fixed-dim hover:border-primary transition-all pb-1" href="./cookies.html">See All Flavors</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="group relative bg-surface-container-low rounded-lg p-6 hover:bg-surface-container transition-colors duration-300">
+          <div class="h-48 mb-8 flex justify-center">
+            <img alt="Salted Caramel Crunch Protein Cookie" class="h-full object-contain transform group-hover:-rotate-6 cubic-bezier-transition" src="./assets/images/img-37.png" />
+          </div>
+          <h3 class="font-headline font-bold text-xl text-on-background">Salted Caramel Crunch</h3>
+          <p class="text-on-surface-variant mb-6 text-sm">28g Protein buttery dough with salted caramel &amp; sea salt.</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-primary">Rp 45.000</span>
+            <button
+              type="button"
+              data-add-to-cart
+              data-id="salted-caramel-single"
+              data-name="Salted Caramel Crunch Protein Cookie"
+              data-price="45000"
+              data-pack="Single (90g)"
+              data-subtitle="28g Protein • Golden roasted whey caramel with sea salt crunch."
+              data-image="./assets/images/img-37.png"
+              class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full text-sm font-bold font-headline hover:bg-primary hover:text-on-primary transition-colors"
+            >
+              Add
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="group relative bg-surface-container-low rounded-lg p-6 hover:bg-surface-container transition-colors duration-300">
+          <div class="h-48 mb-8 flex justify-center">
+            <img alt="Peanut Butter Cream Protein Cookie" class="h-full object-contain transform group-hover:rotate-6 cubic-bezier-transition" src="./assets/images/img-06.png" />
+          </div>
+          <h3 class="font-headline font-bold text-xl text-on-background">Peanut Butter Cream</h3>
+          <p class="text-on-surface-variant mb-6 text-sm">32g Protein with roasted peanuts and almond crunch.</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-primary">Rp 48.000</span>
+            <button
+              type="button"
+              data-add-to-cart
+              data-id="peanut-butter-single"
+              data-name="Peanut Butter Cream Protein Cookie"
+              data-price="48000"
+              data-pack="Single (95g)"
+              data-subtitle="32g Protein • Roasted peanut butter core with toasted almond crumble."
+              data-image="./assets/images/img-06.png"
+              class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full text-sm font-bold font-headline hover:bg-primary hover:text-on-primary transition-colors"
+            >
+              Add
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="group relative bg-surface-container-low rounded-lg p-6 hover:bg-surface-container transition-colors duration-300">
+          <div class="h-48 mb-8 flex justify-center">
+            <img alt="White Chocolate Macadamia Protein Cookie" class="h-full object-contain transform group-hover:-translate-y-2 cubic-bezier-transition" src="./assets/images/img-01.png" />
+          </div>
+          <h3 class="font-headline font-bold text-xl text-on-background">White Choc Macadamia</h3>
+          <p class="text-on-surface-variant mb-6 text-sm">27g Protein creamy white chocolate &amp; roasted macadamias.</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-primary">Rp 49.000</span>
+            <button
+              type="button"
+              data-add-to-cart
+              data-id="white-choco-macadamia-single"
+              data-name="White Chocolate Macadamia Protein Cookie"
+              data-price="49000"
+              data-pack="Single (90g)"
+              data-subtitle="27g Protein • Roasted macadamia nuts with sugar-free white chocolate."
+              data-image="./assets/images/img-01.png"
+              class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full text-sm font-bold font-headline hover:bg-primary hover:text-on-primary transition-colors"
+            >
+              Add
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#fff1eb] rounded-t-[3rem] w-full mt-20">
+    <div class="max-w-7xl mx-auto px-8 md:px-12 py-16 grid grid-cols-1 md:grid-cols-4 gap-10 font-['Plus_Jakarta_Sans'] text-sm">
+      <div class="space-y-4">
+        <a href="./index.html" class="flex items-center gap-3">
+          <img src="./assets/logo.png" alt="Protein Shack" class="h-9 w-9 rounded-full object-cover" />
+          <span class="text-xl font-black text-[#4A2C1A]">Protein Shack</span>
+        </a>
+        <p class="text-on-surface-variant leading-relaxed">Fuel Your Gains — High-protein artisanal cookies baked fresh in Jakarta.</p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <h4 class="font-bold text-[#8B5E3C] uppercase tracking-wider text-xs">Shop</h4>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./cookies.html">All Protein Cookies</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./freshly-baked.html">Freshly Baked</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./product.html">Triple Chocolate Chunk</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./cart.html">Your Protein Box</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <h4 class="font-bold text-[#8B5E3C] uppercase tracking-wider text-xs">Company</h4>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./about.html">About Us</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./blog.html">Nutrition Journal</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./contact.html">Contact Us</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <h4 class="font-bold text-[#8B5E3C] uppercase tracking-wider text-xs">Contact</h4>
+        <span class="text-on-surface-variant">hello@proteinshack.com</span>
+        <span class="text-on-surface-variant">@proteinshack.id</span>
+        <span class="text-on-surface-variant">Jl. Senopati No. 12B, Jakarta Selatan</span>
+      </div>
+    </div>
+    <div class="px-8 pb-10 max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center border-t border-outline-variant/30 pt-8 text-xs text-on-surface-variant">
+      <p>© 2026 Protein Shack. All rights reserved.</p>
+      <p class="mt-2 sm:mt-0">Static UI Prototype • Fuel Your Gains</p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
