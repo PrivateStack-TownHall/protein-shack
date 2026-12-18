@@ -1,0 +1,271 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  GUEST
+  MEMBER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAYMENT_VERIFIED
+  PROCESSING
+  PACKING
+  OUT_FOR_DELIVERY
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  EXPIRED
+  FAILED
+}
+
+enum PaymentGateway {
+  MIDTRANS
+  XENDIT
+  MANUAL_TRANSFER
+}
+
+model User {
+  id            String         @id @default(uuid())
+  name          String
+  email         String         @unique
+  password      String
+  role          Role           @default(MEMBER)
+  phone         String?
+  addresses     Address[]
+  orders        Order[]
+  reviews       Review[]
+  notifications Notification[]
+  cart          Cart?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Address {
+  id            String   @id @default(uuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label         String   @default("Home") // Home, Office, Gym
+  recipientName String
+  phone         String
+  streetAddress String
+  district      String?
+  city          String
+  province      String?
+  postalCode    String
+  isDefault     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Category {
+  id          String    @id @default(uuid())
+  name        String
+  slug        String    @unique
+  description String?
+  icon        String?
+  products    Product[]
+  createdAt   DateTime  @default(now())
+}
+
+model Product {
+  id                  String      @id @default(uuid())
+  name                String
+  slug                String      @unique
+  brand               String      @default("Protein Shack Labs")
+  subCategory         String?
+  description         String
+  specifications      String?     @default("100% Authentic, Lab Tested, Halal Certified")
+  price               Float
+  compareAtPrice      Float?
+  stock               Int         @default(50)
+  image               String      // Primary product image
+  gallery             String[]    @default([]) // Additional gallery images
+  isFeatured          Boolean     @default(false)
+  isBestSeller        Boolean     @default(false)
+  isNewArrival        Boolean     @default(false)
+  isFreshBatch        Boolean     @default(false)
+  badgeText           String?
+  
+  // Fitness Specs & Macro Profile (Ready-made products)
+  servingSize          String?     // e.g. "1 Scoop (30g)"
+  servingsPerContainer Int?        // e.g. 66 servings
+  weight               String?     // e.g. "2 kg (4.4 lbs)", "300g"
+  flavor               String?     // e.g. "Vanilla Bean Gelato", "Dark Belgian Chocolate"
+  goalCollection       String?     // e.g. "Muscle Building", "Pre-Workout Essentials"
+  protein              Float       @default(0.0)
+  carbs                Float       @default(0.0)
+  fat                  Float       @default(0.0)
+  calories             Int         @default(0)
+  sugar                Float       @default(0.0)
+  dietaryTags          String      @default("High Protein, Lab Verified")
+
+  categoryId          String
+  category            Category    @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  
+  reviews             Review[]
+  cartItems           CartItem[]
+  orderItems          OrderItem[]
+
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+}
+
+model Order {
+  id              String         @id @default(uuid())
+  orderNumber     String         @unique
+  trackingToken   String         @unique @default(uuid())
+  userId          String?
+  user            User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  
+  // Address Snapshotting (Frozen permanently at checkout)
+  recipientName   String?
+  recipientPhone  String?
+  recipientEmail  String?
+  guestName       String?
+  guestEmail      String?
+  guestPhone      String?
+  shippingAddress String
+  district        String?
+  city            String?
+  province        String?
+  postalCode      String?
+  
+  courierName     String         @default("JNE Regular")
+  shippingCourier String         @default("JNE Regular")
+  trackingNumber  String?
+  
+  status          OrderStatus    @default(PENDING_PAYMENT)
+  paymentStatus   PaymentStatus  @default(UNPAID)
+  paymentMethod   String         @default("MANUAL_TRANSFER")
+  subtotal        Float          @default(0)
+  shippingCost    Float          @default(15000)
+  discount        Float          @default(0)
+  total           Float          @default(0)
+  totalAmount     Float          @default(0)
+  notes           String?
+  
+  items           OrderItem[]
+  transactions    Transaction[]
+  statusLogs      OrderStatusLog[]
+  
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+model OrderItem {
+  id           String   @id @default(uuid())
+  orderId      String
+  order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId    String
+  product      Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productName  String
+  productImage String
+  quantity     Int
+  price        Float
+  packType     String   @default("single")
+}
+
+model Transaction {
+  id             String         @id @default(uuid())
+  orderId        String
+  order          Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  gateway        PaymentGateway @default(MIDTRANS)
+  gatewayRefId   String?
+  paymentType    String?
+  amount         Float
+  status         PaymentStatus  @default(UNPAID)
+  rawWebhookData Json?
+  paidAt         DateTime?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
+
+model OrderStatusLog {
+  id        String      @id @default(uuid())
+  orderId   String
+  order     Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    OrderStatus
+  notes     String?
+  changedBy String      @default("SYSTEM") // SYSTEM, ADMIN, PAYMENT_WEBHOOK
+  createdAt DateTime    @default(now())
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  type      String   @default("INFO") // ORDER, INVENTORY, SYSTEM
+  linkUrl   String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Review {
+  id         String   @id @default(uuid())
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  authorName String
+  rating     Int      @default(5)
+  comment    String
+  isVerified Boolean  @default(true)
+  createdAt  DateTime @default(now())
+}
+
+model Cart {
+  id             String     @id @default(uuid())
+  userId         String?    @unique
+  user           User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  guestSessionId String?    @unique
+  items          CartItem[]
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+}
+
+model CartItem {
+  id        String   @id @default(uuid())
+  cartId    String
+  cart      Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity  Int      @default(1)
+  packType  String   @default("single")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Voucher {
+  id            String    @id @default(uuid())
+  code          String    @unique
+  discountType  String    @default("PERCENT") // PERCENT, FIXED
+  discountValue Float
+  minSpend      Float     @default(0)
+  maxDiscount   Float?
+  isActive      Boolean   @default(true)
+  expiryDate    DateTime?
+  usageCount    Int       @default(0)
+  createdAt     DateTime  @default(now())
+}
+
+model SiteSetting {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  value       String
+  description String?
+  updatedAt   DateTime @updatedAt
+}
