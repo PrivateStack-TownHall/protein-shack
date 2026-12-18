@@ -37,8 +37,8 @@ function loadEnvFile(filePath) {
   }
 }
 
-loadEnvFile(path.resolve(__dirname, 'api', '.env'));
-loadEnvFile(path.resolve(__dirname, 'web', '.env.local'));
+loadEnvFile(path.resolve(__dirname, '..', 'api', '.env'));
+loadEnvFile(path.resolve(__dirname, '.env.local'));
 
 const API_PORT = process.env.API_PORT || process.env.PORT || '5000';
 const API_BASE_URL = (
@@ -53,8 +53,8 @@ const WEB_BASE_URL = (
   process.env.CLIENT_URL ||
   'http://localhost:3000'
 ).replace(/\/+$/, '');
-const ADMIN_EMAIL = process.env.TEST_ADMIN_EMAIL || 'admin@prosha.com';
-const ADMIN_PASSWORD = process.env.TEST_ADMIN_PASSWORD || 'Admin123!';
+const ADMIN_EMAIL = process.env.TEST_ADMIN_EMAIL || 'admin@mail.com';
+const ADMIN_PASSWORD = process.env.TEST_ADMIN_PASSWORD || '123';
 const REQUEST_TIMEOUT_MS = Number(process.env.TEST_TIMEOUT_MS || 10000);
 
 function requestJson(method, url, body = null, headers = {}) {
@@ -243,7 +243,10 @@ async function runAllTests() {
     console.log(`--- 7. Testing Frontend Public Pages Rendering (${WEB_BASE_URL}) ---`);
     const publicPages = [
       '/',
-      '/cookies',
+      '/products',
+      '/new-arrivals',
+      '/bundles',
+      '/calculator',
       '/cart',
       '/checkout',
       ...(trackingToken ? [`/tracking/${trackingToken}`] : []),
@@ -255,6 +258,16 @@ async function runAllTests() {
       const pageRes = await get(`${WEB_BASE_URL}${page}`);
       assert(pageRes.status === 200, `Public Page ${WEB_BASE_URL}${page} returned HTTP 200 (Got ${pageRes.status})`);
     }
+
+    const legacyCookiesRes = await get(`${WEB_BASE_URL}/cookies`);
+    assert(
+      legacyCookiesRes.status === 307 || legacyCookiesRes.status === 308,
+      `Legacy /cookies redirects with HTTP 307/308 (Got ${legacyCookiesRes.status})`
+    );
+    assert(
+      Boolean(legacyCookiesRes.headers?.location?.includes('/products')),
+      `Legacy /cookies redirects to /products (${legacyCookiesRes.headers?.location})`
+    );
 
     // TEST 8: Admin Route Protection (RBAC Middleware)
     console.log('\n--- 8. Testing Admin Route Protection (Middleware RBAC Guard) ---');

@@ -26,7 +26,8 @@ Protein Shack/
 │   │   │       └── articles/          # External Blog API Fetcher with Next.js ISR (1 Hour Cache)
 │   │   ├── src/services/              # Cart Engine, Payment Gateway Helper, Resend Email Service
 │   │   ├── src/types/                 # Enterprise TypeScript Definitions (ecommerce.d.ts)
-│   │   └── src/middleware.js          # Role-Based Route Guards for /admin/* and /member/*
+│   │   ├── src/middleware.js          # Role-Based Route Guards for /admin/* and /member/*
+│   │   └── run-tests.js               # Full-Stack Integration & E2E Test Suite
 │   │
 │   ├── api/                           # Express.js REST API with Prisma ORM, PostgreSQL & Swagger (/api/docs)
 │   │   └── prisma/
@@ -34,7 +35,6 @@ Protein Shack/
 │   │       ├── schema.prisma          # Relational Schema: 14 Core E-Commerce Models & 4 Enums
 │   │       └── seed.js                # Database Seeder (Users, Addresses, Products, Nutrition, Vouchers)
 │   │
-│   ├── run-tests.js                   # Full-Stack Integration & E2E Test Suite
 │   └── README.md                      # Dokumentasi Workspace Applications
 │
 ├── prototype/                         # UI Prototype Statis Multi-Halaman (HTML, CSS, JS & Local Assets)
@@ -101,6 +101,6 @@ npm test
 
 | Role | Email | Password | Hak Akses & Fitur |
 | :--- | :--- | :--- | :--- |
-| **ADMIN** | `admin@prosha.com` / `protena@prosha.com` | `Admin123!` | Backoffice (`/admin/*`), CRUD Produk, Manajemen Resi, Diskon |
-| **MEMBER** | `alan.chan@prosha.com` / `charlotte.davies@prosha.com` / `brandon.leung@prosha.com` | `Member123!` | Portal Member (`/member/*`), Multi-Address Book (`/member/addresses`), Riwayat Pesanan |
+| **ADMIN** | `vincent@owner.com` (Owner) / `admin@mail.com` | `123` | Backoffice (`/admin/*`), CRUD Produk, Manajemen Resi, Diskon |
+| **MEMBER** | `tests@mail.com` / `dino@mail.com` / `dina@mail.com` | `123` | Portal Member (`/member/*`), Multi-Address Book (`/member/addresses`), Riwayat Pesanan |
 | **GUEST** | - | - | Belanja instan tanpa password, Live Order Tracking via `trackingToken` |

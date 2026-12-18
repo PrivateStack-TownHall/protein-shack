@@ -53,6 +53,16 @@ export default function ProductDetailPage() {
     return product.dietaryTags.split(',').map((t) => t.trim()).filter(Boolean);
   }, [product]);
 
+  const isSupplementOrFood = useMemo(() => {
+    if (!product) return true;
+    return Boolean(product.servingSize || product.protein > 0 || product.calories > 0);
+  }, [product]);
+
+  const pricePerServing = useMemo(() => {
+    if (!product || !product.servingsPerContainer || product.servingsPerContainer <= 1) return null;
+    return Math.round(product.price / product.servingsPerContainer);
+  }, [product]);
+
   const handleAddToCart = useCallback(() => {
     if (product) {
       addItem(product, quantity, 'single');
@@ -88,7 +98,7 @@ export default function ProductDetailPage() {
       <div className="max-w-xl mx-auto text-center py-24 space-y-4 px-4">
         <p className="font-headline font-bold text-2xl text-on-surface">Produk Tidak Ditemukan</p>
         <p className="text-xs text-on-surface-variant">Produk ini mungkin telah habis atau sedang dalam proses re-stock.</p>
-        <Link href="/cookies" className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary font-bold text-xs">
+        <Link href="/products" className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary font-bold text-xs">
           <ArrowLeft className="w-4 h-4" /> Kembali ke Katalog
         </Link>
       </div>
@@ -100,11 +110,11 @@ export default function ProductDetailPage() {
       {/* Breadcrumb Back Link */}
       <div>
         <Link
-          href="/cookies"
+          href="/products"
           className="inline-flex items-center gap-2 text-xs font-headline font-bold text-on-surface-variant hover:text-primary transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Kembali ke Katalog Suplemen</span>
+          <span>Kembali ke Katalog Produk</span>
         </Link>
       </div>
 
@@ -164,7 +174,7 @@ export default function ProductDetailPage() {
             </h1>
 
             {/* Price Block */}
-            <div className="flex items-baseline gap-3 pt-1">
+            <div className="flex flex-wrap items-baseline gap-3 pt-1">
               <span className="font-headline font-black text-2xl sm:text-3xl text-primary">
                 {formatIDR(product.price)}
               </span>
@@ -173,28 +183,60 @@ export default function ProductDetailPage() {
                   {formatIDR(product.compareAtPrice)}
                 </span>
               )}
+              {pricePerServing && (
+                <span className="text-xs font-headline font-bold text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-full">
+                  {formatIDR(pricePerServing)} / sajian
+                </span>
+              )}
             </div>
           </div>
 
-          {/* Supplement Specs Pill Bar */}
-          <div className="p-4 rounded-md bg-surface-container-low border border-surface-container grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            <div>
-              <p className="text-on-surface-variant text-[11px] font-medium">Serving Size</p>
-              <p className="font-headline font-bold text-on-surface">{product.servingSize || '1 Serving'}</p>
+          {/* Supplement Specs vs Gear Specs */}
+          {isSupplementOrFood ? (
+            <div className="p-4 rounded-md bg-surface-container-low border border-surface-container grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div>
+                <p className="text-on-surface-variant text-[11px] font-medium">Serving Size</p>
+                <p className="font-headline font-bold text-on-surface">{product.servingSize || '1 Serving'}</p>
+              </div>
+              <div>
+                <p className="text-on-surface-variant text-[11px] font-medium">Servings</p>
+                <p className="font-headline font-bold text-on-surface">{product.servingsPerContainer ? `${product.servingsPerContainer} Servings` : '-'}</p>
+              </div>
+              <div>
+                <p className="text-on-surface-variant text-[11px] font-medium">Net Weight / Vol</p>
+                <p className="font-headline font-bold text-on-surface">{product.weight || '-'}</p>
+              </div>
+              <div>
+                <p className="text-on-surface-variant text-[11px] font-medium">Varian / Rasa</p>
+                <p className="font-headline font-bold text-on-surface truncate">{product.flavor || 'Original'}</p>
+              </div>
             </div>
-            <div>
-              <p className="text-on-surface-variant text-[11px] font-medium">Servings</p>
-              <p className="font-headline font-bold text-on-surface">{product.servingsPerContainer ? `${product.servingsPerContainer} Servings` : '-'}</p>
+          ) : (
+            <div className="p-4 rounded-md bg-surface-container-low border border-surface-container space-y-2 text-xs">
+              <p className="font-headline font-bold text-on-surface uppercase tracking-wider text-[11px]">
+                Spesifikasi Produk &amp; Material
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div>
+                  <p className="text-on-surface-variant text-[11px] font-medium">Brand</p>
+                  <p className="font-headline font-bold text-on-surface">{product.brand || 'Protein Shack Labs'}</p>
+                </div>
+                <div>
+                  <p className="text-on-surface-variant text-[11px] font-medium">Kapasitas / Berat</p>
+                  <p className="font-headline font-bold text-on-surface">{product.weight || '-'}</p>
+                </div>
+                <div>
+                  <p className="text-on-surface-variant text-[11px] font-medium">Varian / Warna</p>
+                  <p className="font-headline font-bold text-on-surface truncate">{product.flavor || 'Standard'}</p>
+                </div>
+              </div>
+              {product.specifications && (
+                <p className="text-on-surface-variant pt-1 border-t border-surface-container">
+                  {product.specifications}
+                </p>
+              )}
             </div>
-            <div>
-              <p className="text-on-surface-variant text-[11px] font-medium">Net Weight / Vol</p>
-              <p className="font-headline font-bold text-on-surface">{product.weight || '-'}</p>
-            </div>
-            <div>
-              <p className="text-on-surface-variant text-[11px] font-medium">Varian / Rasa</p>
-              <p className="font-headline font-bold text-on-surface truncate">{product.flavor || 'Original'}</p>
-            </div>
-          </div>
+          )}
 
           {/* Macro Nutrition Dashboard if applicable */}
           {(product.protein > 0 || product.calories > 0) && (
@@ -224,7 +266,7 @@ export default function ProductDetailPage() {
               <Target className="w-4 h-4 text-primary" />
               <span className="text-on-surface-variant font-medium">Direkomendasikan untuk target:</span>
               <Link
-                href={`/cookies?collection=${encodeURIComponent(product.goalCollection)}`}
+                href={`/products?collection=${encodeURIComponent(product.goalCollection)}`}
                 className="font-headline font-bold text-primary hover:underline"
               >
                 {product.goalCollection}
@@ -235,7 +277,7 @@ export default function ProductDetailPage() {
           {/* Description */}
           <div className="space-y-2">
             <h3 className="font-headline font-bold text-sm text-on-surface uppercase tracking-wider">
-              Deskripsi & Khasiat Suplemen
+              {isSupplementOrFood ? 'Deskripsi & Manfaat' : 'Deskripsi Produk'}
             </h3>
             <p className="text-sm text-on-surface-variant leading-relaxed font-body">
               {product.description}
@@ -307,7 +349,7 @@ export default function ProductDetailPage() {
         <div className="space-y-6 pt-12 border-t border-surface-container">
           <div className="space-y-1">
             <h2 className="font-headline font-extrabold text-2xl text-on-surface">
-              Suplemen Pendukung Lainnya
+              Produk Pendukung Lainnya
             </h2>
             <p className="text-xs text-on-surface-variant">
               Kombinasikan dengan produk ini untuk hasil performa dan regenerasi otot yang maksimal.

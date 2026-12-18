@@ -4,8 +4,8 @@ import { Sparkles, Clock, ArrowRight, BookOpen } from 'lucide-react';
 import { fetchExternalArticles } from '@/services/articleService';
 
 export const metadata = {
-  title: 'Baking Stories & Cookie Tips | Protein Shack',
-  description: 'Artikel seputar ilmu nutrisi olahraga, whey isolate baking, dan resep biskuit sehat.',
+  title: 'Sports Nutrition Journal & Training Tips | Protein Shack',
+  description: 'Artikel seputar ilmu nutrisi olahraga, suplementasi whey & creatine, hidrasi, dan strategi pemulihan otot.',
 };
 
 export default async function BlogPage() {
@@ -19,10 +19,10 @@ export default async function BlogPage() {
           <BookOpen className="w-3.5 h-3.5 text-primary" /> External Editorial Feed
         </div>
         <h1 className="font-headline font-extrabold text-4xl sm:text-5xl text-on-surface tracking-tight">
-          Baking Stories & Nutrition Tips
+          Sports Nutrition &amp; Performance Journal
         </h1>
         <p className="text-sm text-on-surface-variant leading-relaxed">
-          Wawasan seputar protein baking, tips pre-workout fuel, dan panduan memilih camilan sehat tanpa mengorbankan cita rasa artisanal.
+          Wawasan berbasis sains seputar suplementasi whey isolate, creatine, hidrasi latihan, dan strategi nutrisi harian.
         </p>
       </div>
 

@@ -23,16 +23,15 @@ async function main() {
   await prisma.siteSetting.deleteMany();
 
   // 2. Hash Passwords
-  const adminPassword = await bcrypt.hash('Admin123!', 10);
-  const memberPassword = await bcrypt.hash('Member123!', 10);
+  const defaultPassword = await bcrypt.hash('123', 10);
 
-  // 3. Seed 5 Users: 2 Admins + 3 Members (Cantonese & Western mix)
-  // Admin 1
+  // 3. Seed 5 Users: 2 Admins + 3 Members
+  // Admin 1 (Owner)
   const admin1 = await prisma.user.create({
     data: {
-      name: 'Chief Executive Admin',
-      email: 'admin@prosha.com',
-      password: adminPassword,
+      name: 'Vincent Owner',
+      email: 'vincent@owner.com',
+      password: defaultPassword,
       role: 'ADMIN',
       phone: '+6281199887766',
     },
@@ -41,56 +40,56 @@ async function main() {
   // Admin 2
   const admin2 = await prisma.user.create({
     data: {
-      name: 'Protena Super Admin',
-      email: 'protena@prosha.com',
-      password: adminPassword,
+      name: 'Admin',
+      email: 'admin@mail.com',
+      password: defaultPassword,
       role: 'ADMIN',
       phone: '+6281100011122',
     },
   });
 
-  // Member 1 (Cantonese)
+  // Member 1
   const member1 = await prisma.user.create({
     data: {
-      name: 'Alan Chan Siu-Chung',
-      email: 'alan.chan@prosha.com',
-      password: memberPassword,
+      name: 'Tests User',
+      email: 'tests@mail.com',
+      password: defaultPassword,
       role: 'MEMBER',
       phone: '+6281211112222',
     },
   });
 
-  // Member 2 (Western)
+  // Member 2
   const member2 = await prisma.user.create({
     data: {
-      name: 'Charlotte Davies',
-      email: 'charlotte.davies@prosha.com',
-      password: memberPassword,
+      name: 'Dino',
+      email: 'dino@mail.com',
+      password: defaultPassword,
       role: 'MEMBER',
       phone: '+6281233334444',
     },
   });
 
-  // Member 3 (Western & Cantonese Blend)
+  // Member 3
   const member3 = await prisma.user.create({
     data: {
-      name: 'Brandon Leung Ho-Hin',
-      email: 'brandon.leung@prosha.com',
-      password: memberPassword,
+      name: 'Dina',
+      email: 'dina@mail.com',
+      password: defaultPassword,
       role: 'MEMBER',
       phone: '+6281255556666',
     },
   });
 
-  console.log('✅ 5 Users seeded: admin@prosha.com, protena@prosha.com, and 3 members (Alan Chan, Charlotte Davies, Brandon Leung).');
+  console.log('✅ 5 Users seeded: vincent@owner.com, admin@mail.com (ADMIN), and 3 members (tests@mail.com, dino@mail.com, dina@mail.com).');
 
   // 4. Seed 5 Addresses: 2 users have 2 addresses each, 1 user has 1 address (Total: 5 addresses)
-  // User 1 (Alan Chan) - 2 Addresses
+  // User 1 (Tests User) - 2 Addresses
   const addr1 = await prisma.address.create({
     data: {
       userId: member1.id,
       label: 'Apartment Senopati (Utama)',
-      recipientName: 'Alan Chan Siu-Chung',
+      recipientName: 'Tests User',
       phone: '+6281211112222',
       streetAddress: 'District 8 Senopati, Tower Infinity Lt. 28 No. 28B',
       district: 'Kebayoran Baru',
@@ -105,7 +104,7 @@ async function main() {
     data: {
       userId: member1.id,
       label: 'SCBD Office',
-      recipientName: 'Alan Chan (Prosha Trading)',
+      recipientName: 'Tests User (Office)',
       phone: '+6281211112222',
       streetAddress: 'Pacific Century Place SCBD Lt. 19, Jl. Jend. Sudirman Kav 52-53',
       district: 'Kebayoran Baru',
@@ -116,12 +115,12 @@ async function main() {
     },
   });
 
-  // User 2 (Charlotte Davies) - 2 Addresses
+  // User 2 (Dino) - 2 Addresses
   const addr3 = await prisma.address.create({
     data: {
       userId: member2.id,
       label: 'Canggu Villa (Utama)',
-      recipientName: 'Charlotte Davies',
+      recipientName: 'Dino',
       phone: '+6281233334444',
       streetAddress: 'Jl. Pantai Batu Bolong No. 42B, Canggu',
       district: 'Kuta Utara',
@@ -136,7 +135,7 @@ async function main() {
     data: {
       userId: member2.id,
       label: 'CrossFit Camp Bali',
-      recipientName: 'Coach Charlotte',
+      recipientName: 'Dino (CrossFit Camp Bali)',
       phone: '+6281233334444',
       streetAddress: 'Jl. Raya Semat No. 18, Berawa',
       district: 'Kuta Utara',
@@ -147,12 +146,12 @@ async function main() {
     },
   });
 
-  // User 3 (Brandon Leung) - 1 Address
+  // User 3 (Dina) - 1 Address
   const addr5 = await prisma.address.create({
     data: {
       userId: member3.id,
       label: 'Home Menteng (Utama)',
-      recipientName: 'Brandon Leung Ho-Hin',
+      recipientName: 'Dina',
       phone: '+6281255556666',
       streetAddress: 'Jl. Teuku Umar No. 12, Menteng',
       district: 'Menteng',
@@ -163,7 +162,7 @@ async function main() {
     },
   });
 
-  console.log('✅ 5 Addresses seeded: Alan (2), Charlotte (2), Brandon (1).');
+  console.log('✅ 5 Addresses seeded: Tests User (2), Dino (2), Dina (1).');
 
   // 5. Seed 6 Categories
   const catProtein = await prisma.category.create({
@@ -661,15 +660,15 @@ async function main() {
   console.log('✅ 2 Carts & CartItems seeded.');
 
   // 8. Seed Orders & OrderItems (2 Orders with Address Snapshotting)
-  // Order 1 (Alan Chan)
+  // Order 1 (Tests User)
   const order1 = await prisma.order.create({
     data: {
       orderNumber: 'ORD-20261025-001',
       trackingToken: 'TRK-PROSHA-ALAN-01',
       userId: member1.id,
-      recipientName: 'Alan Chan Siu-Chung',
+      recipientName: 'Tests User',
       recipientPhone: '+6281211112222',
-      recipientEmail: 'alan.chan@prosha.com',
+      recipientEmail: 'tests@mail.com',
       shippingAddress: 'District 8 Senopati, Tower Infinity Lt. 28 No. 28B',
       district: 'Kebayoran Baru',
       city: 'Jakarta Selatan',
@@ -708,15 +707,15 @@ async function main() {
     },
   });
 
-  // Order 2 (Charlotte Davies)
+  // Order 2 (Dino)
   const order2 = await prisma.order.create({
     data: {
       orderNumber: 'ORD-20261025-002',
       trackingToken: 'TRK-PROSHA-CHAR-02',
       userId: member2.id,
-      recipientName: 'Charlotte Davies',
+      recipientName: 'Dino',
       recipientPhone: '+6281233334444',
-      recipientEmail: 'charlotte.davies@prosha.com',
+      recipientEmail: 'dino@mail.com',
       shippingAddress: 'Jl. Pantai Batu Bolong No. 42B, Canggu',
       district: 'Kuta Utara',
       city: 'Badung',
@@ -844,7 +843,7 @@ async function main() {
       {
         orderId: order2.id,
         status: 'COMPLETED',
-        notes: 'Paket telah diterima dengan baik oleh Charlotte Davies.',
+        notes: 'Paket telah diterima dengan baik oleh Dino.',
         changedBy: 'SYSTEM',
         createdAt: new Date(Date.now() - 3600000 * 2),
       },
@@ -859,7 +858,7 @@ async function main() {
       {
         userId: admin1.id,
         title: 'Pesanan Baru Masuk #ORD-20261025-001',
-        message: 'Alan Chan Siu-Chung telah menyelesaikan pembayaran pesanan senilai Rp 935.000.',
+        message: 'Tests User telah menyelesaikan pembayaran pesanan senilai Rp 935.000.',
         type: 'ORDER',
         linkUrl: `/admin/orders`,
         isRead: false,
@@ -883,7 +882,7 @@ async function main() {
       {
         productId: prodCookie1.id,
         userId: member1.id,
-        authorName: 'Alan Chan Siu-Chung',
+        authorName: 'Tests User',
         rating: 5,
         comment: 'Cookie protein terbaik! Tekstur fudgy pekat cokelatnya mantap, tidak chalky sama sekali, dan 30g protein sangat nendang setelah latihan.',
         isVerified: true,
@@ -891,7 +890,7 @@ async function main() {
       {
         productId: prodWhey.id,
         userId: member1.id,
-        authorName: 'Alan Chan Siu-Chung',
+        authorName: 'Tests User',
         rating: 5,
         comment: 'Sangat mudah larut hanya dengan shaker dingin. Bebas laktosa dan tidak membuat perut kembung.',
         isVerified: true,
@@ -899,7 +898,7 @@ async function main() {
       {
         productId: prodElectrolyte.id,
         userId: member2.id,
-        authorName: 'Charlotte Davies',
+        authorName: 'Dino',
         rating: 5,
         comment: 'Refreshing lemon lime flavor! Perfect for Bali tropical heat and high-intensity training. No artificial chemical aftertaste.',
         isVerified: true,
@@ -907,7 +906,7 @@ async function main() {
       {
         productId: prodCreatine.id,
         userId: member3.id,
-        authorName: 'Brandon Leung Ho-Hin',
+        authorName: 'Dina',
         rating: 5,
         comment: 'Creapure murni segel resmi. Efektif menambah power angkatan dalam 2 minggu tanpa retensi air di bawah kulit.',
         isVerified: true,
