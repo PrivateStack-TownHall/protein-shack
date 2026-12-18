@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Contact Us | Protein Shack</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="./tailwind-config.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed">
+  <!-- TopNavBar -->
+  <nav class="sticky top-0 w-full z-50 bg-stone-50/85 backdrop-blur-xl shadow-sm transition-colors duration-300">
+    <div class="flex justify-between items-center px-6 md:px-8 py-4 max-w-7xl mx-auto font-['Plus_Jakarta_Sans'] tracking-tight">
+      <a href="./index.html" class="flex items-center gap-3">
+        <img src="./assets/logo.png" alt="Protein Shack" class="h-9 w-9 rounded-full object-cover" />
+        <span class="text-2xl font-extrabold text-[#4A2C1A]">Protein Shack</span>
+      </a>
+      <div class="hidden md:flex gap-8 items-center text-sm font-medium">
+        <a data-nav="index.html" class="text-[#4A2C1A] hover:text-[#8B5E3C] transition-colors" href="./index.html">Home</a>
+        <a data-nav="cookies.html" class="text-[#4A2C1A] hover:text-[#8B5E3C] transition-colors" href="./cookies.html">Cookies</a>
+        <a data-nav="freshly-baked.html" class="text-[#4A2C1A] hover:text-[#8B5E3C] transition-colors" href="./freshly-baked.html">Freshly Baked</a>
+        <a data-nav="blog.html" class="text-[#4A2C1A] hover:text-[#8B5E3C] transition-colors" href="./blog.html">Blog</a>
+        <a data-nav="about.html" class="text-[#4A2C1A] hover:text-[#8B5E3C] transition-colors" href="./about.html">About Us</a>
+        <a data-nav="contact.html" class="text-[#4A2C1A] hover:text-[#8B5E3C] transition-colors" href="./contact.html">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="./cart.html" aria-label="Shopping Cart" class="relative p-2 text-[#8B5E3C] hover:scale-105 transition-transform duration-200">
+          <span class="material-symbols-outlined">shopping_cart</span>
+          <span data-cart-badge class="absolute -top-0.5 -right-0.5 bg-primary text-on-primary text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2 text-[#4A2C1A] rounded-full hover:bg-surface-container">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-outline-variant/20 bg-surface px-6 py-4 space-y-3 font-['Plus_Jakarta_Sans'] text-sm font-semibold">
+      <a data-nav="index.html" class="block py-1.5 text-[#4A2C1A]" href="./index.html">Home</a>
+      <a data-nav="cookies.html" class="block py-1.5 text-[#4A2C1A]" href="./cookies.html">Cookies</a>
+      <a data-nav="freshly-baked.html" class="block py-1.5 text-[#4A2C1A]" href="./freshly-baked.html">Freshly Baked</a>
+      <a data-nav="blog.html" class="block py-1.5 text-[#4A2C1A]" href="./blog.html">Blog</a>
+      <a data-nav="about.html" class="block py-1.5 text-[#4A2C1A]" href="./about.html">About Us</a>
+      <a data-nav="contact.html" class="block py-1.5 text-[#4A2C1A]" href="./contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-6 md:px-12 py-12">
+    <header class="mb-16 md:flex items-end justify-between gap-12">
+      <div class="max-w-2xl">
+        <span class="text-tertiary font-label text-sm uppercase tracking-[0.2em] font-bold mb-4 block">Get in Touch</span>
+        <h1 class="text-5xl md:text-7xl font-bold text-on-surface tracking-tight leading-[1.1]">Let's Get in Touch</h1>
+        <p class="mt-6 text-lg text-on-surface-variant leading-relaxed">
+          Need gym partner boxes, bulk event packs, or macro details? Reach out to our Jakarta Selatan kitchen team anytime.
+        </p>
+      </div>
+      <div class="hidden md:block">
+        <div class="w-24 h-24 bg-tertiary-container rounded-full flex items-center justify-center rotate-12 shadow-xl shadow-tertiary/10">
+          <span class="material-symbols-outlined text-on-tertiary-container text-4xl material-symbols-filled">cookie</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7 bg-surface-container-low rounded-xl p-8 md:p-12 shadow-sm">
+        <form data-prototype-form data-success-msg="Message received! Our Protein Shack team will reply soon." class="space-y-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-2">
+              <label for="contact-name" class="text-sm font-semibold text-on-surface ml-1">Name</label>
+              <input id="contact-name" required class="w-full bg-surface-container-highest border-none rounded-lg px-6 py-4 focus:ring-2 focus:ring-primary-container transition-all outline-none placeholder:text-outline/50" placeholder="Your name" type="text" />
+            </div>
+            <div class="space-y-2">
+              <label for="contact-email" class="text-sm font-semibold text-on-surface ml-1">Email</label>
+              <input id="contact-email" required class="w-full bg-surface-container-highest border-none rounded-lg px-6 py-4 focus:ring-2 focus:ring-primary-container transition-all outline-none placeholder:text-outline/50" placeholder="hello@proteinshack.com" type="email" />
+            </div>
+          </div>
+          <div class="space-y-2">
+            <label for="contact-message" class="text-sm font-semibold text-on-surface ml-1">Message</label>
+            <textarea id="contact-message" required class="w-full bg-surface-container-highest border-none rounded-lg px-6 py-4 focus:ring-2 focus:ring-primary-container transition-all outline-none placeholder:text-outline/50 resize-none" placeholder="Tell us about your protein box or gym partnership inquiry..." rows="6"></textarea>
+          </div>
+          <button class="bg-primary-container text-on-primary-container px-10 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform active:scale-95 shadow-lg shadow-primary-container/20" type="submit">
+            Send Message
+          </button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-5 flex flex-col gap-8">
+        <div class="bg-secondary-container/50 rounded-xl p-8 flex flex-col justify-between overflow-hidden relative group">
+          <div class="relative z-10">
+            <h3 class="text-2xl font-bold mb-6">Contact Channels</h3>
+            <div class="space-y-6">
+              <a class="flex items-center gap-4 group/link" href="mailto:hello@proteinshack.com">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm group-hover/link:bg-primary transition-colors">
+                  <span class="material-symbols-outlined text-primary group-hover/link:text-white">mail</span>
+                </div>
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-on-secondary-fixed-variant opacity-60">Email Us</p>
+                  <p class="text-lg font-semibold">hello@proteinshack.com</p>
+                </div>
+              </a>
+              <a class="flex items-center gap-4 group/link" href="https://wa.me/6281200001234" target="_blank" rel="noopener noreferrer">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm group-hover/link:bg-[#25D366] transition-colors">
+                  <span class="material-symbols-outlined text-primary group-hover/link:text-white">chat</span>
+                </div>
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-on-secondary-fixed-variant opacity-60">WhatsApp</p>
+                  <p class="text-lg font-semibold">+62 812-0000-1234</p>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="absolute -right-4 -bottom-4 opacity-10 rotate-12 pointer-events-none group-hover:rotate-0 transition-transform duration-700">
+            <span class="material-symbols-outlined text-[160px]">bakery_dining</span>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-high rounded-xl overflow-hidden flex-1 relative min-h-[300px]">
+          <img alt="Protein Shack flagship Senopati studio" class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-multiply" src="./assets/images/img-39.png" />
+          <div class="absolute inset-0 p-8 flex flex-col justify-end bg-gradient-to-t from-primary/50 to-transparent">
+            <h4 class="text-white text-xl font-bold">Protein Shack Flagship Studio</h4>
+            <p class="text-white/90 text-sm">Jl. Senopati No. 12B, Kebayoran Baru, Jakarta Selatan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map Section -->
+    <section class="mt-20">
+      <div class="rounded-xl overflow-hidden h-[450px] shadow-2xl shadow-on-surface/5 relative border-4 border-white">
+        <div class="absolute inset-0 bg-stone-200 flex items-center justify-center">
+          <img alt="Map location of Protein Shack Jakarta Selatan" class="w-full h-full object-cover" src="./assets/images/img-03.png" />
+        </div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+          <div class="relative">
+            <div class="w-12 h-12 bg-primary rounded-full animate-ping absolute opacity-25"></div>
+            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg relative">
+              <span class="material-symbols-outlined text-white material-symbols-filled">location_on</span>
+            </div>
+          </div>
+        </div>
+        <div class="absolute bottom-6 left-6 bg-white/90 backdrop-blur-md p-6 rounded-lg shadow-xl max-w-sm">
+          <h4 class="font-bold text-on-surface mb-2">Visit our Senopati Kitchen</h4>
+          <p class="text-sm text-on-surface-variant mb-4">Monday — Saturday: 07:00 AM - 08:00 PM<br />Sunday: Fresh Morning Batches (08:00 AM - 03:00 PM)</p>
+          <a href="https://maps.google.com/?q=Jl.+Senopati+No.+12B+Jakarta+Selatan" target="_blank" rel="noopener noreferrer" class="text-primary font-bold text-sm inline-flex items-center gap-2 hover:gap-3 transition-all">
+            Get Directions
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#fff1eb] rounded-t-[3rem] w-full mt-20">
+    <div class="max-w-7xl mx-auto px-8 md:px-12 py-16 grid grid-cols-1 md:grid-cols-4 gap-10 font-['Plus_Jakarta_Sans'] text-sm">
+      <div class="space-y-4">
+        <a href="./index.html" class="flex items-center gap-3">
+          <img src="./assets/logo.png" alt="Protein Shack" class="h-9 w-9 rounded-full object-cover" />
+          <span class="text-xl font-black text-[#4A2C1A]">Protein Shack</span>
+        </a>
+        <p class="text-on-surface-variant leading-relaxed">Fuel Your Gains — High-protein artisanal cookies baked fresh in Jakarta.</p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <h4 class="font-bold text-[#8B5E3C] uppercase tracking-wider text-xs">Shop</h4>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./cookies.html">All Protein Cookies</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./freshly-baked.html">Freshly Baked</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./product.html">Triple Chocolate Chunk</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./cart.html">Your Protein Box</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <h4 class="font-bold text-[#8B5E3C] uppercase tracking-wider text-xs">Company</h4>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./about.html">About Us</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./blog.html">Nutrition Journal</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="./contact.html">Contact Us</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <h4 class="font-bold text-[#8B5E3C] uppercase tracking-wider text-xs">Contact</h4>
+        <span class="text-on-surface-variant">hello@proteinshack.com</span>
+        <span class="text-on-surface-variant">@proteinshack.id</span>
+        <span class="text-on-surface-variant">Jl. Senopati No. 12B, Jakarta Selatan</span>
+      </div>
+    </div>
+    <div class="px-8 pb-10 max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center border-t border-outline-variant/30 pt-8 text-xs text-on-surface-variant">
+      <p>© 2026 Protein Shack. All rights reserved.</p>
+      <p class="mt-2 sm:mt-0">Static UI Prototype • Fuel Your Gains</p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
