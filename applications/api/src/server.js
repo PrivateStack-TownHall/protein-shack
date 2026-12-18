@@ -11,6 +11,7 @@ import cartRoutes from './routes/cartRoutes.js';
 import orderRoutes from './routes/orderRoutes.js';
 import voucherRoutes from './routes/voucherRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
+import settingsRoutes from './routes/settingsRoutes.js';
 import { setupSwagger } from './docs/swagger.js';
 
 dotenv.config();
@@ -51,6 +52,7 @@ app.use('/api/cart', cartRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/vouchers', voucherRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/settings', settingsRoutes);
 
 // Global Error Handler
 app.use((err, req, res, next) => {
@@ -63,6 +65,6 @@ app.use((err, req, res, next) => {
 
 // Start Server
 app.listen(PORT, () => {
-  console.log(`🍪 Protein Shack API running on http://localhost:${PORT}`);
+  console.log(`🏋️ Protein Shack API running on http://localhost:${PORT}`);
   console.log(`📖 Swagger API Docs available at http://localhost:${PORT}/api/docs`);
 });
