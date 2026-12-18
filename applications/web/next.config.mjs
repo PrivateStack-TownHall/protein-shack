@@ -13,6 +13,30 @@ const nextConfig = {
     ],
   },
   reactStrictMode: true,
+  async redirects() {
+    return [
+      {
+        source: '/cookies',
+        destination: '/products',
+        permanent: true,
+      },
+      {
+        source: '/cookies/:slug',
+        destination: '/products/:slug',
+        permanent: true,
+      },
+      {
+        source: '/freshly-baked',
+        destination: '/new-arrivals',
+        permanent: true,
+      },
+      {
+        source: '/custom-box',
+        destination: '/bundles',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
