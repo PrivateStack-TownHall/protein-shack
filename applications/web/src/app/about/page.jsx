@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Heart, Sparkles, Dumbbell, Award, Flame, ArrowRight } from 'lucide-react';
+import { ShieldCheck, Sparkles, Dumbbell, Truck, ArrowRight } from 'lucide-react';
 
 export const metadata = {
-  title: 'Our Journey & Artisanal Kitchen | Protein Shack',
-  description: 'Kisah di balik Protein Shack: menggabungkan kehangatan bakery artisanal dengan nutrisi fitness tingkat tinggi.',
+  title: 'Tentang Kami | Protein Shack — Sports Nutrition Store',
+  description: 'Kisah di balik Protein Shack: one-stop fitness & sports nutrition e-commerce dengan suplemen teruji lab, camilan protein, dan perlengkapan gym.',
 };
 
 export default function AboutPage() {
@@ -14,32 +14,38 @@ export default function AboutPage() {
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-6 space-y-6">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold font-headline uppercase tracking-wider">
-            <Heart className="w-3.5 h-3.5 text-primary" /> The Sensory Confectioner
+            <Dumbbell className="w-3.5 h-3.5 text-primary" /> Fuel Your Gains Since 2024
           </div>
           <h1 className="font-headline font-black text-4xl sm:text-5xl text-on-surface tracking-tight leading-tight">
-            Menghilangkan Rasa "Kapur" dari Dunia Protein Snack
+            One-Stop Sports Nutrition &amp; Fitness Store untuk Performa Maksimal
           </h1>
           <p className="text-sm text-on-surface-variant leading-relaxed font-body">
-            Protein Shack lahir dari sebuah frustrasi sederhana: mengapa hampir semua protein bar dan biskuit fitnes di pasaran terasa kering, liat, dan meninggalkan rasa kapur buatan yang tidak menyenangkan?
+            Protein Shack hadir untuk menjembatani kebutuhan atlet, gym-goers, dan profesional aktif akan suplemen serta nutrisi harian yang terjamin keasliannya—dari 100% Hydrolyzed Whey Isolate dan Creapure® Creatine hingga camilan berprotein tinggi dan aksesoris latihan.
           </p>
           <p className="text-sm text-on-surface-variant leading-relaxed font-body">
-            Kami percaya bahwa mereka yang disiplin berolahraga dan menjaga asupan nutrisi tetap berhak menikmati aroma biskuit cokelat hangat yang keluar dari oven batu.
+            Setiap produk dilengkapi profil makronutrisi transparan, tanpa bahan pengisi tersembunyi, dan siap dikirim cepat dari hub Jakarta Selatan.
           </p>
-          <div className="pt-2">
+          <div className="flex flex-wrap gap-3 pt-2">
             <Link
-              href="/cookies"
+              href="/products"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-md bg-primary text-on-primary font-headline font-bold text-xs shadow-xl shadow-primary/20 hover:scale-105 transition-all"
             >
-              <span>Coba Biskuit Pertama Anda</span>
+              <span>Jelajahi Katalog Produk</span>
               <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/calculator"
+              className="inline-flex items-center gap-2 px-6 py-4 rounded-md border border-outline-variant bg-surface-container-low text-primary font-headline font-bold text-xs hover:bg-surface-container transition-colors"
+            >
+              <span>Hitung Target Protein Harian</span>
             </Link>
           </div>
         </div>
 
         <div className="lg:col-span-6 relative aspect-square rounded-md overflow-hidden shadow-floating border border-surface-container">
           <Image
-            src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80"
-            alt="Artisanal Kitchen"
+            src="https://images.unsplash.com/photo-1579722820308-d74e571900a9?auto=format&fit=crop&w=800&q=80"
+            alt="Protein Shack Sports Nutrition Store"
             fill
             className="object-cover"
           />
@@ -49,26 +55,26 @@ export default function AboutPage() {
       {/* 3 Core Pillars */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div className="bg-surface-container-low p-8 rounded-md border border-surface-container space-y-3">
-          <Award className="w-8 h-8 text-primary" />
-          <h3 className="font-headline font-bold text-lg text-on-surface">Whey Isolate Berstandar Lab</h3>
+          <ShieldCheck className="w-8 h-8 text-primary" />
+          <h3 className="font-headline font-bold text-lg text-on-surface">100% Otentik &amp; Teruji Lab</h3>
           <p className="text-xs text-on-surface-variant leading-relaxed">
-            Hanya menggunakan 100% grass-fed whey isolate dengan kandungan laktosa sangat rendah sehingga aman untuk perut sensitif.
+            Seluruh whey isolate, micellar casein, creatine, dan vitamin terjamin asli, terverifikasi laboratorium, serta transparan pada setiap takaran saji.
           </p>
         </div>
 
         <div className="bg-surface-container-low p-8 rounded-md border border-surface-container space-y-3">
-          <Flame className="w-8 h-8 text-primary" />
-          <h3 className="font-headline font-bold text-lg text-on-surface">Stone Oven Slow-Bake</h3>
+          <Truck className="w-8 h-8 text-primary" />
+          <h3 className="font-headline font-bold text-lg text-on-surface">Pengiriman Cepat &amp; Live Tracking</h3>
           <p className="text-xs text-on-surface-variant leading-relaxed">
-            Dipanggang pada suhu terukur 165°C demi menjaga struktur asam amino esensial dan tekstur biskuit yang renyah di tepi namun gooey di tengah.
+            Kemasan aman dengan pelacakan order real-time via tracking token untuk member maupun guest, serta gratis ongkir otomatis sesuai ambang batas toko.
           </p>
         </div>
 
         <div className="bg-surface-container-low p-8 rounded-md border border-surface-container space-y-3">
           <Sparkles className="w-8 h-8 text-primary" />
-          <h3 className="font-headline font-bold text-lg text-on-surface">Zero Refined White Sugar</h3>
+          <h3 className="font-headline font-bold text-lg text-on-surface">Ekosistem 6 Pilar Latihan</h3>
           <p className="text-xs text-on-surface-variant leading-relaxed">
-            Manis seimbang dari buah monk fruit dan erythritol yang tidak menyebabkan lonjakan gula darah atau penimbunan lemak berlebih.
+            Mulai dari suplemen otot, performa, vitamin, elektrolit, camilan sehat rendah gula, hingga shaker dan lifting straps dalam satu tempat.
           </p>
         </div>
       </section>

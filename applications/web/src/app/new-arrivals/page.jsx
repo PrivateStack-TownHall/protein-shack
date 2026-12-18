@@ -6,17 +6,16 @@ import { Flame, Clock, Sparkles } from 'lucide-react';
 import apiClient from '@/services/apiClient';
 import ProductCard from '@/components/product/ProductCard';
 
-export default function FreshlyBakedPage() {
+export default function NewArrivalsPage() {
   const [timeLeft, setTimeLeft] = useState({ hours: 2, minutes: 45, seconds: 12 });
 
   const { data } = useQuery({
-    queryKey: ['fresh-batch'],
-    queryFn: () => apiClient.get('/products/fresh-batch'),
+    queryKey: ['new-arrivals'],
+    queryFn: () => apiClient.get('/products/new-arrivals'),
   });
 
   const products = data?.products || [];
 
-  // Countdown timer simulation
   useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft((prev) => {
@@ -33,22 +32,22 @@ export default function FreshlyBakedPage() {
 
   return (
     <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
-      {/* Hero Stone Oven Countdown */}
+      {/* Hero Same-Day Dispatch & Fresh Drop Countdown */}
       <div className="bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-md p-8 sm:p-14 shadow-soft-cocoa relative overflow-hidden text-center space-y-6">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-accent-gold text-xs font-headline font-bold uppercase tracking-widest shadow-sm">
           <Flame className="w-4 h-4 text-accent-gold animate-bounce" />
-          <span>Live Fresh Drop Status</span>
+          <span>New Releases &amp; Limited Restock</span>
         </div>
 
         <h1 className="font-headline font-black text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight">
-          Batch Segar Terbatas Hari Ini
+          New Arrivals &amp; Fresh Drops
         </h1>
 
         <p className="text-sm text-[#ffe3d1] max-w-xl mx-auto leading-relaxed">
-          Biskuit artisanal berprotein tinggi dipanggang dengan standar mutu terbaik untuk menjaga keutuhan whey isolate dan rasa lumer Belgian dark chocolate. Kuota harian terbatas.
+          Rilisan terbaru whey isolate, suplemen performa teruji lab, camilan tinggi protein, dan gear latihan unggulan. Stok batch terbaru siap kirim hari ini.
         </p>
 
-        {/* Big Countdown Timer */}
+        {/* Dispatch Cutoff Timer */}
         <div className="pt-4 flex items-center justify-center gap-3 sm:gap-4 font-headline text-on-surface">
           <div className="p-4 sm:p-6 rounded-md bg-surface-container-lowest shadow-lg min-w-[70px] sm:min-w-[90px]">
             <span className="font-black text-3xl sm:text-5xl text-primary">{formatPad(timeLeft.hours)}</span>
@@ -68,21 +67,21 @@ export default function FreshlyBakedPage() {
 
         <div className="pt-2 flex items-center justify-center gap-2 text-xs text-[#ffe3d1]/80">
           <Clock className="w-4 h-4 text-accent-gold" />
-          <span>Pesanan sebelum jam 11:00 diproses dan dikirim di hari yang sama dengan garansi kesegaran.</span>
+          <span>Same-Day Dispatch: Pesanan terverifikasi sebelum batas waktu diproses dan dikirim di hari yang sama.</span>
         </div>
       </div>
 
-      {/* Fresh Batch Products */}
+      {/* New Arrivals Grid */}
       <div className="space-y-8">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
-            <Sparkles className="w-3.5 h-3.5 text-accent-gold" /> Limited Daily Drop
+            <Sparkles className="w-3.5 h-3.5 text-accent-gold" /> Latest Supplement &amp; Nutrition Drops
           </div>
           <h2 className="font-headline font-extrabold text-3xl text-on-surface">
-            Varian yang Tersedia di Batch Ini
+            Produk Terbaru &amp; Restock Terpopuler
           </h2>
           <p className="text-xs text-on-surface-variant">
-            Amankan porsi biskuit dan camilanmu sebelum kuota batch hari ini habis dipesan.
+            Amankan suplemen dan perlengkapan latihan favoritmu sebelum kuota stok hari ini habis dipesan.
           </p>
         </div>
 

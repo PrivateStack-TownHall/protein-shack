@@ -23,13 +23,14 @@ function CatalogContent() {
 
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedCollection, setSelectedCollection] = useState(initialCollection);
+  const [minProtein, setMinProtein] = useState('');
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('');
 
   // Keep state in sync with URL queries
   useEffect(() => {
-    if (searchParams.get('category')) setSelectedCategory(searchParams.get('category'));
-    if (searchParams.get('collection')) setSelectedCollection(searchParams.get('collection'));
+    setSelectedCategory(searchParams.get('category') || 'all');
+    setSelectedCollection(searchParams.get('collection') || '');
   }, [searchParams]);
 
   // Fetch Categories
@@ -40,11 +41,12 @@ function CatalogContent() {
 
   // Fetch Products with filters
   const { data: prodData, isLoading } = useQuery({
-    queryKey: ['products', selectedCategory, selectedCollection, search, sort],
+    queryKey: ['products', selectedCategory, selectedCollection, minProtein, search, sort],
     queryFn: () => {
       const params = {};
       if (selectedCategory !== 'all') params.category = selectedCategory;
       if (selectedCollection) params.collection = selectedCollection;
+      if (minProtein) params.minProtein = minProtein;
       if (search) params.search = search;
       if (sort) params.sort = sort;
       return apiClient.get('/products', { params });
@@ -57,6 +59,7 @@ function CatalogContent() {
   const handleReset = useCallback(() => {
     setSelectedCategory('all');
     setSelectedCollection('');
+    setMinProtein('');
     setSearch('');
     setSort('');
   }, []);
@@ -105,6 +108,21 @@ function CatalogContent() {
                     {g}
                   </option>
                 ))}
+              </select>
+            </div>
+
+            {/* Min Protein Filter */}
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs font-semibold text-on-surface-variant">Protein:</span>
+              <select
+                value={minProtein}
+                onChange={(e) => setMinProtein(e.target.value)}
+                className="text-xs font-headline font-semibold px-3 py-2.5 rounded-md bg-surface-container-lowest border border-surface-container-highest text-on-surface focus:outline-none focus:border-primary"
+              >
+                <option value="">Semua Kadar</option>
+                <option value="15">15g+ Protein</option>
+                <option value="25">25g+ Protein</option>
+                <option value="30">30g+ Protein</option>
               </select>
             </div>
 
@@ -158,7 +176,7 @@ function CatalogContent() {
       </div>
 
       {/* Active Filter Indicators */}
-      {(selectedCategory !== 'all' || selectedCollection || search) && (
+      {(selectedCategory !== 'all' || selectedCollection || minProtein || search) && (
         <div className="flex items-center gap-2 text-xs text-on-surface-variant flex-wrap">
           <span className="font-bold text-on-surface">Filter Aktif:</span>
           {activeCategoryName && (
@@ -169,6 +187,11 @@ function CatalogContent() {
           {selectedCollection && (
             <span className="px-3 py-1 rounded-full bg-surface-container text-primary font-bold">
               Target: {selectedCollection}
+            </span>
+          )}
+          {minProtein && (
+            <span className="px-3 py-1 rounded-full bg-surface-container text-primary font-bold">
+              Min. Protein: {minProtein}g+
             </span>
           )}
           {search && (

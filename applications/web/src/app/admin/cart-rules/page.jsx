@@ -7,8 +7,8 @@ import apiClient from '@/services/apiClient';
 
 export default function AdminCartRulesPage() {
   const queryClient = useQueryClient();
-  const [freeShipping, setFreeShipping] = useState('150000');
-  const [minOrder, setMinOrder] = useState('50000');
+  const [freeShipping, setFreeShipping] = useState('200000');
+  const [minOrder, setMinOrder] = useState('0');
   const [announcement, setAnnouncement] = useState('');
   const [savedSuccess, setSavedSuccess] = useState(false);
 

@@ -29,7 +29,7 @@
     "prisma:push": "npm run db:push",
     "prisma:seed": "npm run db:seed",
     "prisma:studio": "npm run db:studio",
-    "test": "node applications/run-tests.js"
+    "test": "node applications/web/run-tests.js"
   },
   "keywords": [
     "nextjs",

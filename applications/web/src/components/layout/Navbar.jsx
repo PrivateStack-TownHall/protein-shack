@@ -24,14 +24,14 @@ export default function Navbar() {
   const totalCount = getTotalItemCount();
 
   const mainCategories = [
-    { label: 'Shop All', href: '/cookies' },
-    { label: 'Supplements', href: '/cookies?category=protein-muscle-building' },
-    { label: 'Health & Wellness', href: '/cookies?category=vitamins-wellness' },
-    { label: 'Snacks & Nutrition', href: '/cookies?category=healthy-snacks-energy' },
-    { label: 'Hydration & Recovery', href: '/cookies?category=hydration-recovery' },
-    { label: 'Accessories', href: '/cookies?category=gym-accessories' },
-    { label: 'Box Builder', href: '/custom-box' },
-    { label: 'Stories', href: '/blog' },
+    { label: 'Shop All', href: '/products' },
+    { label: 'Supplements', href: '/products?category=protein-muscle-building' },
+    { label: 'Snacks & Nutrition', href: '/products?category=healthy-snacks-energy' },
+    { label: 'Hydration', href: '/products?category=hydration-recovery' },
+    { label: 'Accessories', href: '/products?category=gym-accessories' },
+    { label: 'Stack Builder', href: '/bundles' },
+    { label: 'Calculator', href: '/calculator' },
+    { label: 'Journal', href: '/blog' },
   ];
 
   return (
@@ -136,32 +136,71 @@ export default function Navbar() {
               </span>
             )}
           </button>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="xl:hidden p-2 rounded-md border border-surface-container-highest text-on-surface hover:bg-surface-container transition-colors"
+            aria-label="Toggle navigation menu"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Dropdown Menu */}
+      {mobileMenuOpen && (
+        <div className="xl:hidden border-t border-surface-container bg-surface px-4 py-4 space-y-2">
+          <div className="grid grid-cols-2 gap-2">
+            {mainCategories.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`px-3 py-2 rounded-md text-xs font-headline font-bold ${
+                  pathname === link.href
+                    ? 'bg-primary text-on-primary'
+                    : 'bg-surface-container-low text-on-surface hover:bg-surface-container'
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              href="/new-arrivals"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-3 py-2 rounded-md text-xs font-headline font-bold bg-secondary-container text-on-secondary-container col-span-2 text-center"
+            >
+              ⚡ New Arrivals & Restocks
+            </Link>
+          </div>
+        </div>
+      )}
 
       {/* Subcategory Navigation Bar */}
       <div className="border-t border-surface-container-low bg-surface-container-low/50 hidden md:block">
         <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between text-[11px] font-headline font-semibold text-on-surface-variant overflow-x-auto scrollbar-none gap-6">
           <span className="text-primary font-bold shrink-0">🎯 Goal Collections:</span>
-          <Link href="/cookies?collection=Muscle Building" className="hover:text-primary transition-colors shrink-0">
+          <Link href="/products?collection=Muscle Building" className="hover:text-primary transition-colors shrink-0">
             Muscle Building
           </Link>
-          <Link href="/cookies?collection=Pre-Workout Essentials" className="hover:text-primary transition-colors shrink-0">
+          <Link href="/products?collection=Pre-Workout Essentials" className="hover:text-primary transition-colors shrink-0">
             Pre-Workout Essentials
           </Link>
-          <Link href="/cookies?collection=Recovery Essentials" className="hover:text-primary transition-colors shrink-0">
+          <Link href="/products?collection=Recovery Essentials" className="hover:text-primary transition-colors shrink-0">
             Recovery Essentials
           </Link>
-          <Link href="/cookies?collection=Healthy Daily Routine" className="hover:text-primary transition-colors shrink-0">
+          <Link href="/products?collection=Healthy Daily Routine" className="hover:text-primary transition-colors shrink-0">
             Healthy Daily Routine
           </Link>
-          <Link href="/cookies?collection=Gym Starter Kit" className="hover:text-primary transition-colors shrink-0">
+          <Link href="/products?collection=Gym Starter Kit" className="hover:text-primary transition-colors shrink-0">
             Gym Starter Kit
           </Link>
-          <Link href="/cookies?collection=On-the-Go Nutrition" className="hover:text-primary transition-colors shrink-0">
+          <Link href="/products?collection=On-the-Go Nutrition" className="hover:text-primary transition-colors shrink-0">
             On-the-Go Nutrition
           </Link>
-          <Link href="/freshly-baked" className="text-primary font-bold hover:underline shrink-0">
+          <Link href="/new-arrivals" className="text-primary font-bold hover:underline shrink-0">
             ⚡ New Arrivals & Drops
           </Link>
         </div>

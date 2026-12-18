@@ -86,12 +86,12 @@ export default async function HomePage() {
 
   // Goal-based collections
   const goalCollections = [
-    { title: 'Muscle Building', subtitle: 'Protein, Creatine, Mass Gainer', href: '/cookies?collection=Muscle Building' },
-    { title: 'Pre-Workout Essentials', subtitle: 'Pre-workout, Shaker, Hidrasi', href: '/cookies?collection=Pre-Workout Essentials' },
-    { title: 'Recovery Essentials', subtitle: 'Protein, Elektrolit, Recovery Tools', href: '/cookies?collection=Recovery Essentials' },
-    { title: 'Healthy Daily Routine', subtitle: 'Vitamin, Mineral, Protein Snacks', href: '/cookies?collection=Healthy Daily Routine' },
-    { title: 'Gym Starter Kit', subtitle: 'Shaker, Straps, Protein Pilihan', href: '/cookies?collection=Gym Starter Kit' },
-    { title: 'On-the-Go Nutrition', subtitle: 'RTD Protein, Protein Bar Sachet', href: '/cookies?collection=On-the-Go Nutrition' },
+    { title: 'Muscle Building', subtitle: 'Protein, Creatine, Mass Gainer', href: '/products?collection=Muscle Building' },
+    { title: 'Pre-Workout Essentials', subtitle: 'Pre-workout, Shaker, Hidrasi', href: '/products?collection=Pre-Workout Essentials' },
+    { title: 'Recovery Essentials', subtitle: 'Protein, Elektrolit, Recovery Tools', href: '/products?collection=Recovery Essentials' },
+    { title: 'Healthy Daily Routine', subtitle: 'Vitamin, Mineral, Protein Snacks', href: '/products?collection=Healthy Daily Routine' },
+    { title: 'Gym Starter Kit', subtitle: 'Shaker, Straps, Protein Pilihan', href: '/products?collection=Gym Starter Kit' },
+    { title: 'On-the-Go Nutrition', subtitle: 'RTD Protein, Protein Bar Sachet', href: '/products?collection=On-the-Go Nutrition' },
   ];
 
   return (
@@ -116,7 +116,7 @@ export default async function HomePage() {
 
           <div className="flex flex-wrap gap-4 pt-2">
             <Link
-              href="/cookies"
+              href="/products"
               className="rounded-md bg-primary text-on-primary px-8 py-4 font-headline font-bold text-base hover:bg-primary-container transition-all duration-300 shadow-xl shadow-primary/20 flex items-center gap-2 hover:scale-[1.02]"
             >
               <span>Belanja Semua Produk</span>
@@ -124,10 +124,10 @@ export default async function HomePage() {
             </Link>
 
             <Link
-              href="/custom-box"
+              href="/bundles"
               className="rounded-md border-2 border-outline-variant bg-surface-container-low px-8 py-4 font-headline font-bold text-base text-primary hover:bg-surface-container transition-colors"
             >
-              Rakit Box Camilan & Bundle
+              Rakit Fitness Stack
             </Link>
           </div>
 
@@ -190,7 +190,7 @@ export default async function HomePage() {
             </h2>
           </div>
 
-          <Link href="/cookies" className="text-xs font-headline font-bold text-primary hover:underline flex items-center gap-1">
+          <Link href="/products" className="text-xs font-headline font-bold text-primary hover:underline flex items-center gap-1">
             <span>Lihat Semua Katalog</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -239,7 +239,7 @@ export default async function HomePage() {
             return (
               <Link
                 key={idx}
-                href={`/cookies?category=${cat.slug}`}
+                href={`/products?category=${cat.slug}`}
                 className="group rounded-md bg-surface-container-low border border-surface-container overflow-hidden hover:shadow-soft-cocoa transition-all flex flex-col justify-between"
               >
                 <div className="aspect-video relative overflow-hidden bg-surface-container-lowest">
@@ -284,7 +284,7 @@ export default async function HomePage() {
           </div>
 
           <Link
-            href="/cookies"
+            href="/products"
             className="text-sm font-headline font-bold text-primary hover:text-primary-container flex items-center gap-1.5 transition-colors"
           >
             <span>Semua Produk ({featured.length || 12}+ Item)</span>
@@ -299,7 +299,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Banner Custom Box / Gym Starter Kit */}
+      {/* Banner Fitness Stack Builder */}
       <section className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-md p-8 sm:p-12 shadow-soft-cocoa grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 space-y-4">
@@ -307,18 +307,24 @@ export default async function HomePage() {
               Bundle & Save Deals
             </span>
             <h2 className="font-headline font-extrabold text-3xl sm:text-4xl text-white">
-              Rakit Gym Starter Kit & Snack Bundle Anda Sendiri
+              Rakit Fitness Stack &amp; Paket Suplemen Anda Sendiri
             </h2>
             <p className="text-sm text-[#ffe3d1] leading-relaxed max-w-xl">
-              Gabungkan suplemen harian, botol shaker baja insulated, dan biskuit protein favorit Anda dalam 1 paket hemat dengan potongan otomatis hingga 15%.
+              Gabungkan suplemen harian, botol shaker baja insulated, dan camilan protein favorit Anda dalam 1 stack hemat (3 atau 5 item) dengan potongan otomatis hingga 15%.
             </p>
-            <div className="pt-2">
+            <div className="flex flex-wrap gap-3 pt-2">
               <Link
-                href="/custom-box"
+                href="/bundles"
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-md bg-accent-gold text-on-surface font-headline font-black text-sm uppercase tracking-wider hover:bg-white transition-all shadow-lg hover:scale-105"
               >
-                <span>Mulai Rakit Paket Hemat</span>
+                <span>Mulai Rakit Stack Hemat</span>
                 <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/calculator"
+                className="inline-flex items-center gap-2 px-6 py-4 rounded-md border border-white/30 text-white font-headline font-bold text-sm hover:bg-white/10 transition-all"
+              >
+                <span>Hitung Kebutuhan Protein</span>
               </Link>
             </div>
           </div>

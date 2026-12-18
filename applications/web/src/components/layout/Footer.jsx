@@ -42,12 +42,12 @@ export default function Footer() {
           <div className="space-y-4">
             <h4 className="font-headline font-bold text-white text-sm uppercase tracking-wider">Kategori Utama</h4>
             <ul className="space-y-2.5 text-sm text-[#d5c3b8]">
-              <li><Link href="/cookies?category=protein-muscle-building" className="hover:text-white transition-colors">Protein & Muscle Building</Link></li>
-              <li><Link href="/cookies?category=performance-supplements" className="hover:text-white transition-colors">Performance Supplements</Link></li>
-              <li><Link href="/cookies?category=healthy-snacks-energy" className="hover:text-white transition-colors">Healthy Snacks & Energy</Link></li>
-              <li><Link href="/cookies?category=vitamins-wellness" className="hover:text-white transition-colors">Vitamins & Wellness</Link></li>
-              <li><Link href="/cookies?category=hydration-recovery" className="hover:text-white transition-colors">Hydration & Recovery</Link></li>
-              <li><Link href="/cookies?category=gym-accessories" className="hover:text-white transition-colors">Gym Accessories</Link></li>
+              <li><Link href="/products?category=protein-muscle-building" className="hover:text-white transition-colors">Protein & Muscle Building</Link></li>
+              <li><Link href="/products?category=performance-supplements" className="hover:text-white transition-colors">Performance Supplements</Link></li>
+              <li><Link href="/products?category=healthy-snacks-energy" className="hover:text-white transition-colors">Healthy Snacks & Energy</Link></li>
+              <li><Link href="/products?category=vitamins-wellness" className="hover:text-white transition-colors">Vitamins & Wellness</Link></li>
+              <li><Link href="/products?category=hydration-recovery" className="hover:text-white transition-colors">Hydration & Recovery</Link></li>
+              <li><Link href="/products?category=gym-accessories" className="hover:text-white transition-colors">Gym Accessories</Link></li>
             </ul>
           </div>
 
@@ -55,12 +55,12 @@ export default function Footer() {
           <div className="space-y-4">
             <h4 className="font-headline font-bold text-white text-sm uppercase tracking-wider">Belanja Sesuai Target</h4>
             <ul className="space-y-2.5 text-sm text-[#d5c3b8]">
-              <li><Link href="/cookies?collection=Muscle Building" className="hover:text-white transition-colors">Muscle Building</Link></li>
-              <li><Link href="/cookies?collection=Pre-Workout Essentials" className="hover:text-white transition-colors">Pre-Workout Essentials</Link></li>
-              <li><Link href="/cookies?collection=Recovery Essentials" className="hover:text-white transition-colors">Recovery Essentials</Link></li>
-              <li><Link href="/cookies?collection=Healthy Daily Routine" className="hover:text-white transition-colors">Healthy Daily Routine</Link></li>
-              <li><Link href="/cookies?collection=Gym Starter Kit" className="hover:text-white transition-colors">Gym Starter Kit</Link></li>
-              <li><Link href="/cookies?collection=On-the-Go Nutrition" className="hover:text-white transition-colors">On-the-Go Nutrition</Link></li>
+              <li><Link href="/products?collection=Muscle Building" className="hover:text-white transition-colors">Muscle Building</Link></li>
+              <li><Link href="/products?collection=Pre-Workout Essentials" className="hover:text-white transition-colors">Pre-Workout Essentials</Link></li>
+              <li><Link href="/products?collection=Recovery Essentials" className="hover:text-white transition-colors">Recovery Essentials</Link></li>
+              <li><Link href="/products?collection=Healthy Daily Routine" className="hover:text-white transition-colors">Healthy Daily Routine</Link></li>
+              <li><Link href="/products?collection=Gym Starter Kit" className="hover:text-white transition-colors">Gym Starter Kit</Link></li>
+              <li><Link href="/products?collection=On-the-Go Nutrition" className="hover:text-white transition-colors">On-the-Go Nutrition</Link></li>
             </ul>
           </div>
 
