@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Environment variables (keep .env.example files tracked)
+.env
+.env.*
+!.env.example
+
+# Build, cache & coverage
+dist/
+build/
+.cache/
+.turbo/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Runtime uploads & temp files
+applications/api/uploads/*
+!applications/api/uploads/.gitkeep
+tmp/
+temp/
+
+# IDEs & editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
